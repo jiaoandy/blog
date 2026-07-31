@@ -71,6 +71,25 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Prevent global font-size / line-height / font-family from breaking
+   KaTeX math layout. The katex.css file loads its own fonts via
+   @font-face — these reset rules keep the cascade from overriding them. */
+.katex {
+  font-size: 1em;
+  line-height: 1.2;
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+}
+.katex .katex-html {
+  line-height: 1.2;
+}
+/* display-mode (block) formulas */
+.katex-display {
+  margin: 1.5rem 0;
+}
+.katex-display > .katex {
+  font-size: 1.1em;
+}
+
 img {
   max-width: 100%;
   height: auto;
