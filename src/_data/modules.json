@@ -1,10 +1,14 @@
 {
-  "recentPosts": {
+  "recent-posts": {
     "enabled": true,
+    "slot": "post.after",
+    "order": 20,
     "count": 5
   },
-  "tagCloud": {
-    "enabled": false,
+  "tag-cloud": {
+    "enabled": true,
+    "slot": "home.after",
+    "order": 10,
     "maxTags": 20
   }
 }

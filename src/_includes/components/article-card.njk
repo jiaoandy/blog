@@ -13,6 +13,10 @@
     <p class="card-description">{{ post.data.description }}</p>
   {% endif %}
 
+  {% if theme.showCategoryOnCards and post.data.category %}
+    <a class="card-category" href="{{ ('/categories/' + (post.data.category | slug) + '/') | url }}">{{ post.data.category }}</a>
+  {% endif %}
+
   {% if theme.showTagsOnCards and post.data.tags and post.data.tags | length %}
     <div class="card-tags">
       {% for tag in post.data.tags %}

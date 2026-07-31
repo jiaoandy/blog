@@ -1,7 +1,9 @@
 ---
 title: "博客使用指南"
 date: 2026-07-16
-tags: ["tutorial", "技术"]
+category: 技术
+type: 教程
+tags: ["11ty", "建站", "markdown"]
 description: "本站的完整使用文档——从写文章、改配置到自定义模块和部署，一篇文章讲清楚。"
 ---
 
@@ -36,7 +38,9 @@ npm run build
 ---
 title: "我的新文章"
 date: 2026-07-16
-tags: ["生活", "随笔"]
+category: 生活
+type: 随笔
+tags: ["读书"]
 description: "一句话概括文章内容"
 ---
 
@@ -63,7 +67,9 @@ console.log("hello");
 |------|------|------|
 | `title` | 是 | 文章标题 |
 | `date` | 是 | 发布日期（`YYYY-MM-DD` 格式） |
-| `tags` | 否 | 标签数组，如 `["技术", "生活"]`，支持中文 |
+| `category` | 建议 | 分类，**只能一个**。漏写默认 `未分类`，详见第 4 节 |
+| `type` | 否 | 体裁，如 `教程` / `随笔` / `笔记`，纯展示 |
+| `tags` | 否 | 标签数组，支持中文，单篇建议 ≤5 个 |
 | `description` | 否 | 摘要，用于首页卡片和 SEO |
 
 ---
@@ -115,14 +121,28 @@ console.log("hello");
     "background": "#ffffff",       // 背景色
     "text": "#1e293b"             // 正文色
   },
+  "colorsDark": {                 // 暗色模式配色，键名与 colors 一致
+    "primary": "#60a5fa",
+    "background": "#0f172a",
+    "text": "#e2e8f0"
+  },
   "fonts": {
     "body": "...",                // 正文字体
     "code": "..."                 // 代码字体
   },
+  "darkMode": true,               // 是否跟随系统暗色偏好
+  "maxWidth": "720px",            // 内容区宽度
   "showDateOnCards": true,        // 首页卡片是否显示日期
+  "showCategoryOnCards": true,    // 首页卡片是否显示分类
   "showTagsOnCards": true         // 首页卡片是否显示标签
 }
 ```
+
+这个文件是**颜色和字体的唯一来源**。构建时它会被转成 CSS 变量注入到每个页面：`colors.primary` → `--color-primary`，`colors.textSecondary` → `--color-text-secondary`，`fonts.body` → `--font-body`。
+
+`style.css` 里只用 `var(--token)`，不写任何颜色字面量。想加新色值就在 `colors` 里加一个键，CSS 里直接用对应变量，不需要改注入逻辑。
+
+`darkMode` 为 `true` 时，`colorsDark` 会包在 `@media (prefers-color-scheme: dark)` 里，跟随系统设置自动切换。
 
 ### 3.4 社交链接 — `social.json`
 
@@ -147,15 +167,58 @@ console.log("hello");
 
 ---
 
-## 4. 标签系统
+## 4. 内容组织：分类 + 标签 + 体裁
 
-**标签完全自动生成**——只要在文章 frontmatter 中写了 `tags`，系统就会：
+文章多起来后，光靠一个扁平的 `tags` 数组会糊——因为它被同时用来表达"领域"、"体裁"、"技术点"三种不同的东西。所以拆成三个维度：
 
-1. 在每个标签页 `/tags/<标签名>/` 展示该标签下的所有文章
-2. 在标签总览 `/tags/` 显示标签云（含文章计数）
-3. 在文章卡片和文章页内渲染标签徽章
+```yaml
+---
+title: "JavaScript 实用技巧"
+date: 2024-02-20
+category: 技术          # 唯一，必填，导航主脊
+type: 教程              # 内容体裁，可选
+tags: ["javascript"]    # 多个，自由，横向发现
+---
+```
 
-标签支持中文和英文，一个文章可以有多个标签。
+| 字段 | 数量 | 作用 | 建议 |
+|------|------|------|------|
+| `category` | **恰好 1 个** | 导航骨架，有页面、有层级 | 全站控制在 5-8 个 |
+| `type` | 0-1 个 | 体裁标签（教程/随笔/笔记） | 纯展示，不生成页面 |
+| `tags` | 任意 | 交叉发现、长尾 | 单篇 ≤5 个 |
+
+判断标准：**如果一个词你希望它出现在导航栏里，它是 category；如果只是希望能搜到，它是 tag。**
+
+`category` 在 `posts.json` 里有默认值 `未分类`，漏写不会导致构建失败，但报告会提醒你。
+
+### 4.1 自动生成的页面
+
+| URL | 内容 |
+|-----|------|
+| `/categories/` | 分类总览，含计数 |
+| `/categories/<分类>/` | 该分类下文章，**分页** |
+| `/tags/` | 标签云，含计数 |
+| `/tags/<标签>/` | 该标签下文章，**分页** |
+
+分类页和标签页都按日期**降序**（与首页一致），每页条数由 `site.json` 的 `postsPerPage` 控制，超出自动分页到 `/page/2/`。
+
+### 4.2 标签治理
+
+标签会自然腐化：同义词分裂、孤儿标签堆积、高频标签失去信息量。跑报告检查：
+
+```bash
+npm run tags:report
+```
+
+它会输出分类和标签的频次分布，并对四类问题给出提醒：
+
+- **缺少分类** — 还是 `未分类` 的文章
+- **低信息量标签** — 覆盖 ≥60% 文章的标签，点进去接近全站列表，该升为分类或拆细
+- **孤儿标签** — 只有 1 篇的标签，该合并或删除
+- **疑似同义标签** — 拼写相近（如 `js` / `JS`），该统一
+- **标签过多** — 单篇超过 5 个
+
+只提醒，不阻断构建。它不替你做决定，但让问题可见——这比任何约定都管用。
 
 ---
 
@@ -180,51 +243,71 @@ permalink: /about/
 
 模块是博客的**扩展系统**——添加新功能而不动核心模板。
 
+模块通过 **slot（插槽）** 挂载：模块自己声明"我出现在哪"，布局只负责遍历插槽。**新增模块不需要修改任何布局文件。**
+
 ### 6.1 目录结构
 
 ```
-src/_includes/modules/<模块名>/
-  └── <模块名>.njk        # 模块模板
+src/_includes/modules/<模块 id>/
+  └── index.njk           # 固定文件名
 ```
+
+目录名就是模块 id，也是 `modules.json` 里的 key。
 
 ### 6.2 注册模块
 
-在 `src/_data/modules.json` 中注册：
+在 `src/_data/modules.json` 中注册，`slot` 决定挂载位置：
 
 ```json
 {
-  "myModule": {
+  "my-module": {
     "enabled": true,
+    "slot": "post.after",
+    "order": 30,
     "option1": "value1"
   }
 }
 ```
 
-### 6.3 引用模块
+| 字段 | 作用 |
+|------|------|
+| `enabled` | 开关，`false` 时完全不渲染 |
+| `slot` | 挂载点，见下表 |
+| `order` | 同一插槽内的排序，小的在前，缺省 50 |
+| 其他字段 | 模块自己的配置，随意添加 |
 
-在任何布局中引入：
+可选：`styles` / `scripts` 数组，声明模块需要的资源，会自动注入 `<head>` 和 `</body>` 前，多个模块引用同一文件会自动去重。
+
+### 6.3 可用插槽
+
+| 插槽 | 位置 |
+|------|------|
+| `head` | `<head>` 内，用于 meta、preload |
+| `post.before` | 文章正文前（目录、阅读时长） |
+| `post.after` | 文章正文后（相关文章、评论） |
+| `home.after` | 首页文章列表后 |
+| `body.end` | `</body>` 前，需要 DOM 就绪的组件 |
+
+新增插槽只需在布局里加一段三行的遍历。
+
+### 6.4 模块模板写法
+
+模块通过循环变量 `id` 读自己的配置，这样模块不依赖自己的注册名：
 
 ```njk
-{% if modules.myModule.enabled %}
-  {% include "modules/myModule/myModule.njk" %}
-{% endif %}
+{% set mod = modules[id | default("my-module")] %}
+
+<aside class="module module--my-module">
+  {{ mod.option1 }}
+</aside>
 ```
 
-### 6.4 内置参考：`recent-posts` 模块
+### 6.5 内置参考模块
 
-内置了一个"最新文章"模块（位于 `src/_includes/modules/recent-posts/`），每篇文章底部展示最新 N 篇。配置方式：
+- **`recent-posts`** — 挂在 `post.after`，文章底部展示最新 N 篇，配置项 `count`
+- **`tag-cloud`** — 挂在 `home.after`，首页展示标签云，配置项 `maxTags`
 
-```json
-// modules.json
-{
-  "recentPosts": {
-    "enabled": true,
-    "count": 5
-  }
-}
-```
-
-设为 `false` 即可关闭，完全不需要删除文件或修改布局。
+两个都可以把 `enabled` 设为 `false` 关掉，不需要删文件或改布局。想换位置就改 `slot`，比如把 `tag-cloud` 改成 `post.after`，它就跑到文章页去了。
 
 ---
 
@@ -235,19 +318,65 @@ src/_includes/modules/<模块名>/
 | `_includes/layouts/base.njk` | HTML 骨架，所有页面继承它 |
 | `_includes/layouts/post.njk` | 文章页布局（日期 + 标签 + 正文） |
 | `_includes/layouts/page.njk` | 静态页布局 |
-| `_includes/layouts/tag.njk` | 标签页布局 |
+| `_includes/partials/term-page.njk` | 标签页 / 分类页公共体 |
+| `_includes/components/term-pagination.njk` | 标签页 / 分类页分页 |
 | `_includes/components/article-card.njk` | 文章卡片（首页、标签页复用） |
 | `_includes/components/tag-badge.njk` | 标签徽章 |
 | `_includes/components/tag-list.njk` | 标签列表 |
 | `_includes/components/pagination.njk` | 分页导航 |
 | `_includes/components/header.njk` | 网站顶栏 |
 | `_includes/components/footer.njk` | 网站底栏 |
+| `_includes/partials/theme-vars.njk` | 把 theme.json 转成 CSS 变量 |
 
 ---
 
-## 8. 部署到 GitHub Pages
+## 8. 构建配置 — `config/`
 
-### 8.1 首次部署
+`.eleventy.js` 里只剩目录约定。所有构建能力放在 `config/` 下，**按目录自动加载**：
+
+```
+config/
+├── index.js          # 加载器，扫描下面各目录并依次注册
+├── plugins/          # 11ty 插件
+├── filters/          # 过滤器
+├── shortcodes/       # 短代码
+└── collections/      # 集合
+```
+
+每个文件导出一个函数，接收 `eleventyConfig`：
+
+```js
+// config/filters/my-filter.js
+module.exports = function (eleventyConfig) {
+  eleventyConfig.addFilter("shout", (str) => String(str).toUpperCase());
+};
+```
+
+放进目录就生效，不需要在任何地方登记。加载顺序是 `plugins → filters → shortcodes → collections`，所以集合可以用到前面注册的过滤器。
+
+导出的不是函数时构建会直接报错并指出文件名，避免静默失效。
+
+现有文件：
+
+| 文件 | 内容 |
+|------|------|
+| `filters/dates.js` | `formatDate`、`isoDate` |
+| `filters/text.js` | `first`、`slug`（支持中文）、`kebab` |
+| `filters/modules.js` | `slot`、`moduleAssets`（模块系统） |
+| `collections/posts.js` | `posts` 集合，按日期倒序 |
+| `collections/tags.js` | `allTags`（含计数）、`tagPages`（已分页） |
+| `collections/categories.js` | `allCategories`、`categoryPages` |
+| `shortcodes/misc.js` | `currentYear` |
+| `lib/posts.js` | 共享的文章读取与排序 |
+| `lib/term-pages.js` | 按词条分组 + 分页的公共逻辑 |
+
+`lib/` 不会被自动加载——里面是普通工具模块，导出对象而非 `(cfg) => void` 注册函数，由需要的文件直接 require。
+
+---
+
+## 9. 部署到 GitHub Pages
+
+### 9.1 首次部署
 
 1. 在 GitHub 上创建仓库（如 `blog` 或 `username.github.io`）
 2. 进入仓库 **Settings → Pages → Build and deployment**
@@ -263,7 +392,7 @@ git remote add origin git@github.com:<用户名>/<仓库名>.git
 git push -u origin main
 ```
 
-### 8.2 自动部署
+### 9.2 自动部署
 
 推送后，GitHub Actions 自动执行：
 
@@ -274,7 +403,7 @@ git push -u origin main
 
 整个流程在 `.github/workflows/deploy.yml` 中定义，无需额外配置。
 
-### 8.3 后续更新
+### 9.3 后续更新
 
 写完文章、调好配置后，只需：
 
@@ -288,11 +417,17 @@ GitHub Actions 自动构建部署，几分钟后生效。
 
 ---
 
-## 9. 项目文件清单
+## 10. 项目文件清单
 
 ```
 blog/
-├── .eleventy.js                  # 构建配置（集合、过滤器）
+├── .eleventy.js                  # 仅目录约定，基本不用改
+├── config/                       # ⭐ 构建能力，自动加载
+│   ├── index.js                  #   加载器，扫描下面各目录
+│   ├── collections/              #   集合
+│   ├── filters/                  #   过滤器
+│   ├── shortcodes/               #   短代码
+│   └── plugins/                  #   11ty 插件（按需创建）
 ├── .github/workflows/deploy.yml  # 部署工作流
 ├── package.json                  # npm 脚本
 ├── src/
@@ -300,28 +435,40 @@ blog/
 │   ├── _includes/
 │   │   ├── layouts/              # 布局模板
 │   │   ├── components/           # 可复用组件
-│   │   └── modules/              # 自定义模块
+│   │   ├── partials/             # 主题变量注入、term 页公共体
+│   │   └── modules/              # 自定义模块（slot 挂载）
 │   ├── posts/                    # ⭐ 写文章的地方
 │   ├── pages/                    # 静态页面
-│   ├── tags/                     # 标签模板
+│   ├── tags/                     # 标签页模板
+│   ├── categories/               # 分类页模板
 │   └── assets/                   # CSS / JS / 图片
+├── scripts/
+│   └── tags-report.js            # 标签治理报告
 └── _site/                        # 构建输出（无需手动编辑）
 ```
 
 ---
 
-## 10. 常见操作速查
+## 11. 常见操作速查
 
 | 操作 | 方法 |
 |------|------|
 | 写新文章 | 在 `src/posts/` 新建 `.md` 文件 |
+| 加新分类 | 在文章里写 `category: 新名字`，页面自动生成 |
+| 检查标签健康度 | `npm run tags:report` |
+| 改每页条数 | 编辑 `src/_data/site.json` 的 `postsPerPage` |
 | 改站点名 | 编辑 `src/_data/site.json` 的 `title` |
 | 换主题色 | 编辑 `src/_data/theme.json` 的 `colors` |
+| 卡片显示分类 | `theme.json` 的 `showCategoryOnCards` |
+| 调暗色配色 | 编辑 `src/_data/theme.json` 的 `colorsDark` |
+| 关掉暗色模式 | `theme.json` 的 `darkMode` 设为 `false` |
 | 加导航链接 | 编辑 `src/_data/navigation.json` |
-| 开/关模块 | 编辑 `src/_data/modules.json` |
+| 开/关模块 | 编辑 `src/_data/modules.json` 的 `enabled` |
+| 挪动模块位置 | 改 `modules.json` 的 `slot` |
 | 加新页面 | 在 `src/pages/` 新建 `.md` |
 | 改布局 | 编辑 `src/_includes/layouts/` 下的模板 |
 | 加新模块 | 在 `src/_includes/modules/` 新建目录 + modules.json 注册 |
+| 加过滤器/集合 | 在 `config/filters/` 或 `config/collections/` 新建 `.js` |
 | 本地预览 | `npm run dev` |
 | 构建发布 | `git commit && git push` |
 

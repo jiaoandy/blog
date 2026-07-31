@@ -1,7 +1,14 @@
+{#
+  Recent posts module.
+  Reads its own config through the slot loop's `id`, so it does not
+  depend on its registered name in modules.json.
+#}
+{% set mod = modules[id | default("recent-posts")] %}
+
 <aside class="module module--recent-posts">
   <h3 class="module-title">最新文章</h3>
   <ul class="recent-posts-list">
-    {% for post in collections.posts | first(modules.recentPosts.count) %}
+    {% for post in collections.posts | first(mod.count) %}
       <li class="recent-posts-item">
         <a href="{{ post.url | url }}">{{ post.data.title }}</a>
         {% if theme.showDateOnCards and post.date %}

@@ -1,10 +1,20 @@
 ---
+layout: layouts/base
 pagination:
-  data: collections.allTags
+  data: collections.tagPages
   size: 1
-  alias: tag
-permalink: "/tags/{{ tag | slug }}/"
-layout: "layouts/tag"
+  alias: tagPage
+permalink: "/tags/{{ tagPage.term | slug }}/{% if tagPage.pageNumber > 0 %}page/{{ tagPage.pageNumber + 1 }}/{% endif %}"
 eleventyComputed:
-  title: "标签：{{ tag }}"
+  title: "标签：{{ tagPage.term }}{% if tagPage.pageNumber > 0 %}（第 {{ tagPage.pageNumber + 1 }} 页）{% endif %}"
 ---
+{% set termLabel = "标签" %}
+{% set termName = tagPage.term %}
+{% set termPosts = tagPage.posts %}
+{% set basePath = "/tags/" + (tagPage.term | slug) + "/" %}
+{% set pageNumber = tagPage.pageNumber %}
+{% set totalPages = tagPage.totalPages %}
+{% set totalPosts = tagPage.totalPosts %}
+{% set indexHref = "/tags/" %}
+{% set indexLabel = "查看所有标签" %}
+{% include "partials/term-page.njk" %}

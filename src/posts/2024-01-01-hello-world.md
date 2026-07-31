@@ -1,7 +1,9 @@
 ---
 title: "Hello World"
 date: 2024-01-01
-tags: ["introduction", "生活"]
+category: 生活
+type: 随笔
+tags: ["建站"]
 description: "我的第一篇博客文章，欢迎来到我的个人空间。"
 ---
 

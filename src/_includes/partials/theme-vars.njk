@@ -1,0 +1,28 @@
+{#
+  Theme injection — src/_data/theme.json is the single source of truth for
+  colors, fonts and layout width. Keys become CSS custom properties:
+  colors.primaryDark -> --color-primary-dark, fonts.body -> --font-body.
+
+  Emitted after the stylesheet link so these win on document order.
+  Adding a token means adding a key to theme.json; nothing here changes.
+#}
+<style>
+  :root {
+    {%- for key, value in theme.colors %}
+    --color-{{ key | kebab }}: {{ value }};
+    {%- endfor %}
+    {%- for key, value in theme.fonts %}
+    --font-{{ key | kebab }}: {{ value | safe }};
+    {%- endfor %}
+    --max-width: {{ theme.maxWidth }};
+  }
+  {%- if theme.darkMode and theme.colorsDark %}
+  @media (prefers-color-scheme: dark) {
+    :root {
+      {%- for key, value in theme.colorsDark %}
+      --color-{{ key | kebab }}: {{ value }};
+      {%- endfor %}
+    }
+  }
+  {%- endif %}
+</style>

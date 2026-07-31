@@ -1,0 +1,6 @@
+{
+  "[markdown]": {
+    "editor.autoClosingBrackets": "languageDefined",
+    "editor.autoIndent": "full"
+  }
+}

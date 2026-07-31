@@ -1,0 +1,22 @@
+{#
+  Shared body for tag and category pages.
+
+  Callers `set` these before including, rather than going through
+  eleventyComputed — computed values are rendered as strings, which would
+  turn the posts array into text and the page numbers into strings.
+
+  Expects: termLabel, termName, termPosts, basePath, pageNumber, totalPages,
+           totalPosts, indexHref, indexLabel.
+#}
+<h1 class="term-page-title">{{ termLabel }}：{{ termName }}</h1>
+<p class="term-page-count">共 {{ totalPosts }} 篇</p>
+
+<div class="post-list">
+  {% for post in termPosts %}
+    {% include "components/article-card.njk" %}
+  {% endfor %}
+</div>
+
+{% include "components/term-pagination.njk" %}
+
+<p class="back-link"><a href="{{ indexHref | url }}">← {{ indexLabel }}</a></p>

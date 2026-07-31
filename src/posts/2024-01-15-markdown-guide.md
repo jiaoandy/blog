@@ -1,7 +1,9 @@
 ---
 title: "Markdown 写作指南"
 date: 2024-01-15
-tags: ["tutorial", "技术"]
+category: 技术
+type: 教程
+tags: ["markdown", "写作"]
 description: "一篇指南，介绍如何在博客中使用 Markdown 的各种语法特性。"
 ---
 

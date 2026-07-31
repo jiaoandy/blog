@@ -2,5 +2,6 @@
   "layout": "layouts/post",
   "permalink": "/posts/{{ page.fileSlug }}/",
   "tags": [],
+  "category": "未分类",
   "pageType": "post"
 }

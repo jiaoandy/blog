@@ -1,0 +1,22 @@
+---
+layout: layouts/base
+title: 分类
+permalink: /categories/
+---
+
+<div class="tags-index">
+  <h1 class="tags-index-title">所有分类</h1>
+
+  {% if collections.allCategories | length %}
+    <div class="tags-cloud">
+      {% for cat in collections.allCategories %}
+        <a href="{{ ('/categories/' + (cat.name | slug) + '/') | url }}" class="tag-cloud-item">
+          <span class="tag-cloud-name">{{ cat.name }}</span>
+          <span class="tag-cloud-count">{{ cat.count }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">还没有分类。</p>
+  {% endif %}
+</div>

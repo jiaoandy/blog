@@ -24,3 +24,8 @@ permalink: "{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 
     <p>还没有文章，开始写作吧 ✍️</p>
   </div>
 {% endif %}
+
+{# slot: home.after — tag cloud, archive links, about blurb #}
+{% for id in modules | slot("home.after") %}
+  {% include "modules/" + id + "/index.njk" %}
+{% endfor %}

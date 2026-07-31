@@ -7,6 +7,8 @@
     "build": "npx @11ty/eleventy",
     "dev": "npx @11ty/eleventy --serve",
     "clean": "rm -rf _site",
+    "new": "node scripts/new-post.js",
+    "tags:report": "node scripts/tags-report.js",
     "push": "git add . && git commit -m \"update\" && git push"
   },
   "keywords": [],
@@ -15,5 +17,10 @@
   "type": "commonjs",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6"
+  },
+  "dependencies": {
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "katex": "^0.18.1",
+    "markdown-it-katex": "^2.0.3"
   }
 }

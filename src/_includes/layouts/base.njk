@@ -18,18 +18,42 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="{{ '/feed.xml' | url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/katex.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/prism.css' | url }}">
+
+  {# Stylesheets declared by enabled modules #}
+  {% for href in modules | moduleAssets("styles") %}
+    <link rel="stylesheet" href="{{ href | url }}">
+  {% endfor %}
+
+  {% include "partials/theme-vars.njk" %}
+
+  {# slot: head — meta, preloads, module-owned <head> content #}
+  {% for id in modules | slot("head") %}
+    {% include "modules/" + id + "/index.njk" %}
+  {% endfor %}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
   {% include "components/header.njk" %}
 
-  <main class="main-content">
-    {% block content %}
-      {{ content | safe }}
-    {% endblock %}
+  <main class="main-content" id="main-content">
+    {{ content | safe }}
   </main>
 
   {% include "components/footer.njk" %}
 
   <script src="{{ '/assets/js/main.js' | url }}"></script>
+
+  {# Scripts declared by enabled modules #}
+  {% for src in modules | moduleAssets("scripts") %}
+    <script src="{{ src | url }}" defer></script>
+  {% endfor %}
+
+  {# slot: body.end — widgets that must run after the document is parsed #}
+  {% for id in modules | slot("body.end") %}
+    {% include "modules/" + id + "/index.njk" %}
+  {% endfor %}
 </body>
 </html>

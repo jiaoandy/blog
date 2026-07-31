@@ -1,0 +1,80 @@
+/* ===================================================================
+   Prism syntax highlighting theme
+   All colours reference the site's --color-* tokens so highlighting
+   follows light/dark mode without a separate dark theme.
+   =================================================================== */
+
+/* ---- base token colours ---- */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: var(--color-text-secondary);
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #d97706; /* amber — distinct from both blue and text in any mode */
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #059669; /* green */
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  color: var(--color-text);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: var(--color-primary);
+}
+
+.token.function,
+.token.class-name {
+  color: #7c3aed; /* purple */
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #d97706;
+}
+
+/* ---- diffs ---- */
+.token.important,
+.token.bold {
+  font-weight: 700;
+}
+.token.italic {
+  font-style: italic;
+}
+.token.entity {
+  cursor: help;
+}
+
+/* ---- ensure token spans don't block line wrapping ---- */
+pre[class*="language-"],
+pre[class*="language-"] code,
+pre[class*="language-"] .token {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

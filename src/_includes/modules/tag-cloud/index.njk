@@ -1,0 +1,19 @@
+{#
+  Tag cloud module.
+  Mounted purely through modules.json — no layout file references it.
+#}
+{% set mod = modules[id | default("tag-cloud")] %}
+
+{% if collections.allTags | length %}
+  <aside class="module module--tag-cloud">
+    <h3 class="module-title">标签</h3>
+    <div class="tags-cloud">
+      {% for tag in collections.allTags | first(mod.maxTags) %}
+        <a href="{{ ('/tags/' + (tag.name | slug) + '/') | url }}" class="tag-cloud-item">
+          <span class="tag-cloud-name">{{ tag.name }}</span>
+          <span class="tag-cloud-count">{{ tag.count }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </aside>
+{% endif %}

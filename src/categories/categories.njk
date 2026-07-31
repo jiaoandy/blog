@@ -1,0 +1,20 @@
+---
+layout: layouts/base
+pagination:
+  data: collections.categoryPages
+  size: 1
+  alias: categoryPage
+permalink: "/categories/{{ categoryPage.term | slug }}/{% if categoryPage.pageNumber > 0 %}page/{{ categoryPage.pageNumber + 1 }}/{% endif %}"
+eleventyComputed:
+  title: "分类：{{ categoryPage.term }}{% if categoryPage.pageNumber > 0 %}（第 {{ categoryPage.pageNumber + 1 }} 页）{% endif %}"
+---
+{% set termLabel = "分类" %}
+{% set termName = categoryPage.term %}
+{% set termPosts = categoryPage.posts %}
+{% set basePath = "/categories/" + (categoryPage.term | slug) + "/" %}
+{% set pageNumber = categoryPage.pageNumber %}
+{% set totalPages = categoryPage.totalPages %}
+{% set totalPosts = categoryPage.totalPosts %}
+{% set indexHref = "/categories/" %}
+{% set indexLabel = "查看所有分类" %}
+{% include "partials/term-page.njk" %}

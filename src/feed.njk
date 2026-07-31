@@ -21,6 +21,9 @@ eleventyExcludeFromCollections: true
     <updated>{{ post.date | isoDate }}</updated>
     <id>{{ site.url }}{{ post.url }}</id>
     <summary>{{ post.data.description | default("") }}</summary>
+    {% if post.data.category %}
+    <category term="{{ post.data.category }}" label="分类"/>
+    {% endif %}
     {% for tag in post.data.tags %}
     <category term="{{ tag }}"/>
     {% endfor %}

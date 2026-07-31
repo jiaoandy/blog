@@ -1,7 +1,17 @@
 /* ===================================================================
    style.css — Blog stylesheet
-   All colors and fonts are driven by theme.json via CSS custom props.
-   Zero hardcoded values.
+
+   Colors, fonts and --max-width are NOT defined here. They are injected
+   from src/_data/theme.json by _includes/partials/theme-vars.njk, which
+   is the single source of truth. Use var(--token) only; adding a literal
+   color here reintroduces the drift this setup removes.
+
+   Available tokens mirror theme.json keys:
+     --color-<key>  from theme.colors  (primary, background, surface,
+                    text, text-secondary, border, on-primary,
+                    code-background, code-text)
+     --font-<key>   from theme.fonts   (body, heading, code)
+     --max-width    from theme.maxWidth
    =================================================================== */
 
 /* ------------------------------------------------------------------ */
@@ -16,21 +26,21 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Custom properties (would be injected from theme.json at build)     */
-/*  Fallback values provided; actual theme values in site config.      */
+/*  Accessibility helpers                                             */
 /* ------------------------------------------------------------------ */
-:root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-text: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-border: #e2e8f0;
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
-  --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
-  --font-code: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --max-width: 720px;
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  left: 0;
+  color: var(--color-on-primary);
 }
 
 /* ------------------------------------------------------------------ */
@@ -40,7 +50,7 @@ html {
   font-size: 16px;
   line-height: 1.75;
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -74,7 +84,7 @@ img {
   padding: 1rem 0;
   position: sticky;
   top: 0;
-  background: var(--color-bg);
+  background: var(--color-background);
   z-index: 100;
 }
 
@@ -185,6 +195,21 @@ img {
   margin-bottom: 0.5rem;
 }
 
+.card-category {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.78rem;
+  vertical-align: 1px;
+}
+.card-category:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
 .card-description {
   color: var(--color-text-secondary);
   font-size: 0.95rem;
@@ -215,7 +240,7 @@ img {
 }
 .tag-badge:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-color: var(--color-primary);
   text-decoration: none;
 }
@@ -267,6 +292,27 @@ img {
   gap: 0.75rem;
   font-size: 0.9rem;
   color: var(--color-text-secondary);
+}
+
+/* Category is the navigation spine — filled, higher contrast than tags */
+.post-category {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.8rem;
+}
+.post-category:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+}
+
+/* Genre label — informational only, not a link */
+.post-type {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 0.8rem;
 }
 
 .post-content,
@@ -332,20 +378,24 @@ img {
 
 .post-content pre,
 .page-content pre {
-  background: #1e293b;
-  color: #e2e8f0;
+  background: var(--color-code-background);
+  color: var(--color-code-text);
   padding: 1rem 1.25rem;
   border-radius: 8px;
-  overflow-x: auto;
   margin: 1.5rem 0;
   font-size: 0.9rem;
   line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 .post-content pre code,
 .page-content pre code {
   background: none;
   padding: 0;
   color: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .post-content table,
@@ -389,12 +439,18 @@ img {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Tag pages                                                          */
+/*  Term pages (tags + categories share one partial)                   */
 /* ------------------------------------------------------------------ */
-.tag-page-title {
+.term-page-title {
   font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.term-page-count {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
   margin-bottom: 1.5rem;
 }
 
@@ -433,13 +489,17 @@ img {
 }
 .tag-cloud-item:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-color: var(--color-primary);
   text-decoration: none;
 }
 .tag-cloud-item:hover .tag-cloud-count {
-  background: rgba(255,255,255,0.25);
-  color: #fff;
+  /* Derived from currentColor (= --color-on-primary) so the badge stays
+     legible in both light and dark schemes. The rgba literal is an
+     intentional fallback for browsers without color-mix(). */
+  background: rgba(255, 255, 255, 0.25);
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  color: var(--color-on-primary);
 }
 
 .tag-cloud-name {
