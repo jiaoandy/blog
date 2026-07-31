@@ -1,5 +1,6 @@
 ---
 title: "博客使用指南"
+draft: false
 date: 2026-07-16
 category: 技术
 type: 教程
@@ -39,6 +40,7 @@ npm run build
 ```markdown
 ---
 title: "我的新文章"
+draft: false
 date: 2026-07-16
 category: 生活
 type: 随笔
@@ -176,6 +178,7 @@ console.log("hello");
 ```yaml
 ---
 title: "JavaScript 实用技巧"
+draft: false
 date: 2024-02-20
 category: 技术          # 唯一，必填，导航主脊
 type: 教程              # 内容体裁，可选

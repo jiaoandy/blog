@@ -13,6 +13,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/js");
   eleventyConfig.addPassthroughCopy("src/assets/images");
 
+  // Expose dev mode so templates can hide drafts in production
+  eleventyConfig.addGlobalData(
+    "isDev",
+    process.env.ELEVENTY_RUN_MODE === "serve"
+  );
+
   loadConfig(eleventyConfig);
 
   return {

@@ -121,6 +121,7 @@ async function main() {
     "---",
     `title: "${title}"`,
     `date: ${dateStr}`,
+    "draft: true",
   ];
 
   if (category) frontmatter.push(`category: ${category}`);
@@ -130,7 +131,7 @@ async function main() {
   }
   if (description) frontmatter.push(`description: "${description}"`);
 
-  frontmatter.push("---", "", "正文从这里开始…", "");
+  frontmatter.push("---", "", "", "");
 
   fs.writeFileSync(filePath, frontmatter.join("\n"), "utf8");
 
