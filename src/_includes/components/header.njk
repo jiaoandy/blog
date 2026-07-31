@@ -8,7 +8,7 @@
           /categories/技术/ and its page/2/ still light up "分类".
         #}
         {% for item in navigation.main %}
-          {% set isActive = (page.url == item.url) if item.url == "/" else page.url.startsWith(item.url) %}
+          {% set isActive = (page.url == item.url) if item.url == "/" else (page.url and page.url.startsWith(item.url)) %}
           <li class="nav-item">
             <a class="nav-link{% if isActive %} nav-link--active{% endif %}"
                href="{{ item.url | url }}"
