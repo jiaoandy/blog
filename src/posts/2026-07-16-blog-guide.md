@@ -28,6 +28,8 @@ npm run build
 
 ## 2. 写文章
 
+懒人教程：使用 npm run new指令运行创建脚本，根据提示新建文章 
+
 在 `src/posts/` 目录下创建一个 `.md` 文件即可。**不需要任何注册步骤**——文件放进去就自动发布。
 
 **文件名建议：** `YYYY-MM-DD-slug.md`，比如 `2026-07-16-hello-world.md`。

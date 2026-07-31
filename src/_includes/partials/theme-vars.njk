@@ -17,8 +17,15 @@
     --max-width: {{ theme.maxWidth }};
   }
   {%- if theme.darkMode and theme.colorsDark %}
+  /* manual toggle — user explicitly chose dark */
+  :root[data-theme="dark"] {
+    {%- for key, value in theme.colorsDark %}
+    --color-{{ key | kebab }}: {{ value }};
+    {%- endfor %}
+  }
+  /* fallback — user hasn't chosen, follow the OS */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
       {%- for key, value in theme.colorsDark %}
       --color-{{ key | kebab }}: {{ value }};
       {%- endfor %}
