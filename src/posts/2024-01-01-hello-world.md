@@ -1,6 +1,6 @@
 ---
 title: "Hello World"
-draft: false
+draft: true
 date: 2024-01-01
 category: 生活
 type: 随笔
