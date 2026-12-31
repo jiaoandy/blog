@@ -1,0 +1,44 @@
+---
+layout: layouts/base
+pageType: archive
+title: 文章索引
+permalink: /archive/
+---
+<section class="archive" data-archive aria-labelledby="archive-title">
+  <header class="page-header archive-header">
+    <h1 class="page-title" id="archive-title">文章索引</h1>
+    <p class="archive-count" data-archive-count role="status">共 {{ collections.posts | length }} 篇</p>
+  </header>
+
+  {% if collections.posts | length %}
+    <div class="archive-controls" data-archive-controls hidden>
+      <label>分类
+        <select data-archive-category>
+          <option value="">全部分类</option>
+          {% for category in collections.allCategories %}
+            <option value="{{ category.name | escape }}">{{ category.name | escape }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>标签
+        <select data-archive-tag>
+          <option value="">全部标签</option>
+          {% for tag in collections.allTags %}
+            <option value="{{ tag.name | escape }}">{{ tag.name | escape }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="button" class="action" data-archive-reset hidden>清除筛选</button>
+    </div>
+    <div class="note-rows" data-archive-entries>
+      {% for post in collections.posts %}
+        {% set filterable = true %}
+        {% set heading = "h2" %}
+        {% include "components/note-row.njk" %}
+      {% endfor %}
+    </div>
+    <p class="empty-state" data-archive-empty hidden>这个分类和标签下没有文章。</p>
+  {% else %}
+    <p class="empty-state">还没有文章。</p>
+  {% endif %}
+</section>

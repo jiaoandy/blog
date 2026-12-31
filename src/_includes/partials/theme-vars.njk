@@ -1,6 +1,6 @@
 {#
   Theme injection — src/_data/theme.json is the single source of truth for
-  colors, fonts and layout width. Keys become CSS custom properties:
+  colors, fonts and layout widths. Keys become CSS custom properties:
   colors.primaryDark -> --color-primary-dark, fonts.body -> --font-body.
 
   Emitted after the stylesheet link so these win on document order.
@@ -15,21 +15,6 @@
     --font-{{ key | kebab }}: {{ value | safe }};
     {%- endfor %}
     --max-width: {{ theme.maxWidth }};
+    --wide-width: {{ theme.wideWidth | default(theme.maxWidth) }};
   }
-  {%- if theme.darkMode and theme.colorsDark %}
-  /* manual toggle — user explicitly chose dark */
-  :root[data-theme="dark"] {
-    {%- for key, value in theme.colorsDark %}
-    --color-{{ key | kebab }}: {{ value }};
-    {%- endfor %}
-  }
-  /* fallback — user hasn't chosen, follow the OS */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      {%- for key, value in theme.colorsDark %}
-      --color-{{ key | kebab }}: {{ value }};
-      {%- endfor %}
-    }
-  }
-  {%- endif %}
 </style>

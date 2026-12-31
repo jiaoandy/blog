@@ -1,0 +1,37 @@
+{% from "components/edition-icons.njk" import icon %}
+<div class="lab-shelf">
+  <a href="{{ '/lab/oj/' | url }}">
+    <div class="shelf-label">01 / ONLINE JUDGE {{ icon('enter',22) }}</div>
+    <svg class="shelf-art" viewBox="0 0 300 156" aria-hidden="true">
+      {% for i in range(0,9) %}
+        <path transform="translate({{ i*3 }},{{ -i*2 }})" d="M102 51 60 86l42 35M173 51l42 35-42 35M153 30l-32 111" stroke="{{ '#ff5a2e' if loop.last else 'currentColor' }}" stroke-width="{{ 4 if loop.last else 1 }}"/>
+      {% endfor %}
+    </svg>
+    <div class="shelf-name"><strong>在线编程</strong><span>C / C++ · {{ study.problems | length }} 题</span></div>
+  </a>
+  <a href="{{ '/lab/visuals/' | url }}">
+    <div class="shelf-label">02 / VISUALS {{ icon('enter',22) }}</div>
+    <svg class="shelf-art" viewBox="0 0 300 156" aria-hidden="true">
+      {% for h in [37,79,55,108,42,68,29] %}
+        <g transform="translate({{ 38 + 30*loop.index0 }},{{ 134-h }})" stroke="{{ '#ff5a2e' if h==108 else 'currentColor' }}" stroke-width="1.4">
+          <path d="M0 0h20l10-8H10ZM0 0v{{ h }}h20V0ZM20 {{ h }}l10-8v-{{ h }}L20 0Z" fill="{{ '#ff5a2e' if h==108 else 'none' }}"/>
+          <path d="M0 0h20v{{ h }}" stroke="{{ '#171815' if h==108 else 'currentColor' }}"/>
+        </g>
+      {% endfor %}
+    </svg>
+    <div class="shelf-name"><strong>动态图解</strong><span>{{ lab.visuals | length }} 个演示</span></div>
+  </a>
+  <a href="{{ '/lab/gradient/' | url }}">
+    <div class="shelf-label">03 / MACHINE LEARNING {{ icon('enter',22) }}</div>
+    <svg class="shelf-art" viewBox="0 0 300 156" aria-hidden="true">
+      <g transform="rotate(-15 150 80)">
+      {% for i in range(0,13) %}
+        <ellipse cx="{{ 163-i }}" cy="{{ 88-i }}" rx="{{ 12+i*8 }}" ry="{{ 5+i*4 }}" stroke="currentColor"/>
+      {% endfor %}
+      <path d="M51 77 107 115 120 64 156 94 163 88" stroke="#ff5a2e" stroke-width="3"/>
+      <g fill="#ff5a2e"><circle cx="51" cy="77" r="5"/><circle cx="107" cy="115" r="5"/><circle cx="120" cy="64" r="5"/><circle cx="163" cy="88" r="5"/></g>
+      </g>
+    </svg>
+    <div class="shelf-name"><strong>AI 实验</strong><span>梯度下降</span></div>
+  </a>
+</div>

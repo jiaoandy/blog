@@ -1,0 +1,41 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+  {% for post in collections.posts %}
+    {
+      "title": {{ post.data.title | dump | safe }},
+      "url": {{ post.url | url | dump | safe }},
+      "category": {{ post.data.category | default("") | dump | safe }},
+      "tags": {{ post.data.tags | default([]) | dump | safe }},
+      "keywords": {% if post.data.studyTopic %}{{ post.data.description | dump | safe }}{% else %}{{ post.templateContent | striptags(true) | dump | safe }}{% endif %}
+    },
+  {% endfor %}
+  {% for item in study.problems %}
+    {
+      "title": {{ item.title | dump | safe }}, "kind":"OJ 练习",
+      "url": {{ ('/lab/oj/' + item.slug + '/') | url | dump | safe }},
+      "keywords": {{ (item.description + ' ' + item.postSlug + ' ' + (item.keywords or '')) | dump | safe }}
+    },
+  {% endfor %}
+  {% for item in lab.visuals %}
+    {
+      "title": {{ (item.title + '图解') | dump | safe }}, "kind":"动态图解",
+      "url": {{ ('/lab/visuals/' + item.slug + '/') | url | dump | safe }},
+      "keywords": {{ (item.description + ' ' + item.postSlug) | dump | safe }}
+    },
+  {% endfor %}
+  {% for work in lab.works %}
+    {
+      "title": {{ work.title | dump | safe }}, "kind":"前端作品",
+      "url": {{ ('/lab/showcase/' + work.slug + '/') | url | dump | safe }},
+      "keywords": {{ work.description | dump | safe }}
+    },
+  {% endfor %}
+  {"title":"在线编程 · 数据结构 44 题", "kind":"OJ 题库", "keywords":"考研 练习 C C++ 算法 两天复习", "url":"{{ '/lab/oj/' | url }}"},
+  {"title":"自由编程", "kind":"C / C++", "keywords":"运行代码 编译 playground", "url":"{{ '/lab/oj/playground/' | url }}"},
+  {"title":"动态图解", "kind":"实验室", "keywords":"动画 演示 可视化", "url":"{{ '/lab/visuals/' | url }}"},
+  {"title":"梯度下降", "kind":"AI 实验", "keywords":"机器学习 学习率 优化 曲面 损失 人工智能 gradient descent", "url":"{{ '/lab/gradient/' | url }}"},
+  {"title":"关于本站", "kind":"页面", "url":"{{ '/about/' | url }}"}
+]

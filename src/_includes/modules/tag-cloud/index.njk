@@ -5,11 +5,20 @@
 {% set mod = modules[id | default("tag-cloud")] %}
 
 {% if collections.allTags | length %}
-  <aside class="module module--tag-cloud">
-    <h3 class="module-title">标签</h3>
+  {% set visibleTags = collections.allTags | first(mod.maxTags) %}
+  <aside class="module module--tag-cloud" aria-label="标签">
+    {% if pageType == 'home' %}
+      <div class="tag-board-heading">
+        <h2 class="module-title">标签</h2>
+        <span>{{ visibleTags | length }} 个标签</span>
+      </div>
+    {% else %}
+      <h2 class="module-title">标签</h2>
+    {% endif %}
     <div class="tags-cloud">
-      {% for tag in collections.allTags | first(mod.maxTags) %}
-        <a href="{{ ('/tags/' + (tag.name | slug) + '/') | url }}" class="tag-cloud-item">
+      {% for tag in visibleTags %}
+        <a href="{{ ('/tags/' + (tag.name | slug) + '/') | url }}" class="tag-cloud-item"{% if pageType == 'home' %}
+           data-home-filter="tag" data-filter-value="{{ tag.name | escape }}"{% endif %}>
           <span class="tag-cloud-name">{{ tag.name }}</span>
           <span class="tag-cloud-count">{{ tag.count }}</span>
         </a>

@@ -1,0 +1,62 @@
+<svg class="chip-assembly" viewBox="0 0 800 615" role="img" aria-labelledby="chip-assembly-title"
+     xmlns="http://www.w3.org/2000/svg">
+  <title id="chip-assembly-title">微处理器拆解图，从上到下依次为封装盖、针脚阵列、芯片和基板</title>
+  <defs>
+    <image id="chip-photo" href="{{ site.homeIntro.cover | url }}" width="720" height="480"/>
+    <clipPath id="chip-lid-mask">
+      <path id="chip-lid-profile" d="M44 44 221 0H257L640 108 639 143 471 212 45 75Z"/>
+    </clipPath>
+    <clipPath id="chip-pins-mask">
+      <path id="chip-pins-profile" d="M43 144 58 117 101 103 143 97 471 207 529 181 588 189 613 211 613 241 453 306 42 169Z"/>
+    </clipPath>
+    <clipPath id="chip-die-mask">
+      <path id="chip-die-profile" d="M45 246 129 198 454 306 493 285 566 302 567 326 404 426 46 268Z"/>
+    </clipPath>
+    <clipPath id="chip-base-mask">
+      <path id="chip-base-profile" d="M23 307 79 273 404 419 527 344 584 349 584 415 454 480H334L24 349Z"/>
+    </clipPath>
+    <pattern id="chip-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <g aria-hidden="true">
+    <rect class="chip-grid" x="20" y="18" width="760" height="579" fill="url(#chip-grid)"/>
+    <path class="chip-frame" d="M20 80V18h65M714 18h66v62M780 550v47h-66M85 597H20v-47M20 308h24m-12-12v24m724-12h24m-12-12v24M400 18v21m0 537v21"/>
+    <path class="chip-datum" d="M32 308H768M400 38V577"/>
+    <path class="chip-dimension" d="M72 89H54v434h18M46 81l16 16m-16 418 16 16M54 202h14m-14 104h14m-14 107h14"/>
+    <g transform="translate(27 64)">
+      <g class="chip-layer chip-layer--base">
+        <use href="#chip-photo" clip-path="url(#chip-base-mask)"/>
+        <g class="chip-callout">
+          <path d="M548 378l75 45h128" pathLength="1"/><circle cx="548" cy="378" r="3.5"/>
+          <text x="750" y="414"><tspan class="chip-callout-number">04</tspan><tspan dx="8">基板</tspan></text>
+        </g>
+      </g>
+      <g class="chip-layer chip-layer--die">
+        <use href="#chip-photo" clip-path="url(#chip-die-mask)"/>
+        <g class="chip-callout">
+          <path d="M476 331h93l35-25h147" pathLength="1"/><circle cx="476" cy="331" r="3.5"/>
+          <text x="750" y="296"><tspan class="chip-callout-number">03</tspan><tspan dx="8">芯片</tspan></text>
+        </g>
+      </g>
+      <g class="chip-layer chip-layer--pins">
+        <use href="#chip-photo" clip-path="url(#chip-pins-mask)"/>
+        <g class="chip-callout">
+          <path d="M567 236l63-32h121" pathLength="1"/><circle cx="567" cy="236" r="3.5"/>
+          <text x="750" y="194"><tspan class="chip-callout-number">02</tspan><tspan dx="8">针脚阵列</tspan></text>
+        </g>
+      </g>
+      <g class="chip-layer chip-layer--lid">
+        <use href="#chip-photo" clip-path="url(#chip-lid-mask)"/>
+        <g class="chip-callout">
+          <path d="M620 124l43-43h88" pathLength="1"/><circle cx="620" cy="124" r="3.5"/>
+          <text x="750" y="71"><tspan class="chip-callout-number">01</tspan><tspan dx="8">封装盖</tspan></text>
+        </g>
+      </g>
+    </g>
+    <g class="chip-traces">
+      <path d="M0 372h99l21-21h51l19 19h59l45 45h60" pathLength="1"/>
+      <path d="M19 389h84l19-19h39l24 24h55l44 44h31" pathLength="1"/>
+    </g>
+  </g>
+</svg>

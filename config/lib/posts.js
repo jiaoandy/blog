@@ -12,7 +12,9 @@ const POSTS_GLOB = "src/posts/*.md";
 function getAllPosts(collectionApi) {
   return collectionApi
     .getFilteredByGlob(POSTS_GLOB)
-    .sort((a, b) => b.date - a.date);
+    // Same-day series follow their reading order, then the remaining posts.
+    .sort((a, b) => b.date - a.date ||
+      (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER));
 }
 
 // Published posts only — used by all collections.

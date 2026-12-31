@@ -1,0 +1,35 @@
+<div class="sort-visual" data-sort-visual>
+  <div class="sort-stage" data-sort-stage role="img" aria-label="初始数组：{{ visual.presets[0].values | join(', ') }}">
+    <div class="sort-pointers" data-sort-pointers aria-hidden="true"></div>
+    <div class="sort-slots" data-sort-slots aria-hidden="true">
+      {% for value in visual.presets[0].values %}
+        <span class="sort-slot"><span class="sort-tile">{{ value }}</span></span>
+      {% endfor %}
+    </div>
+    <div class="sort-brackets" data-sort-brackets aria-hidden="true"></div>
+  </div>
+  <div class="sort-controls" data-sort-controls hidden>
+    <div class="sort-toolbar">
+      <label>数组
+        <select data-sort-input>
+          {% for preset in visual.presets %}
+            <option value="{{ preset.values | dump | escape }}">{{ preset.label | escape }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="sort-buttons">
+        <button type="button" class="action" data-sort-prev>上一步</button>
+        <button type="button" class="action action--solid" data-sort-play>播放</button>
+        <button type="button" class="action" data-sort-next>下一步</button>
+        <button type="button" class="action" data-sort-reset>重置</button>
+      </div>
+      <span class="sort-phase" data-sort-phase aria-hidden="true"></span>
+    </div>
+    <div class="sort-timeline">
+      <label>进度 <input data-sort-step type="range" min="0" max="1" value="0"></label>
+      <output data-sort-count></output>
+    </div>
+    <div class="lab-visually-hidden" data-sort-status role="status"></div>
+  </div>
+  <noscript><p>启用 JavaScript 后可以播放图解。</p></noscript>
+</div>

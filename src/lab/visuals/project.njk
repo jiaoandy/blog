@@ -1,0 +1,25 @@
+---
+labSection: visuals
+pagination:
+  data: lab.visuals
+  size: 1
+  alias: visual
+permalink: "/lab/visuals/{{ visual.slug }}/"
+eleventyComputed:
+  title: "{{ visual.title }}"
+  labModule: "{{ visual.module }}"
+  labVisualStyle: "{{ visual.stylesheet }}"
+---
+<header class="lab-page-heading lab-page-heading--compact lab-visual-heading">
+  <h1 class="lab-title">{{ visual.title | escape }}</h1>
+  {% if visual.description %}<p>{{ visual.description | escape }}</p>{% endif %}
+</header>
+{% include visual.stage %}
+<nav class="lab-related{% if visual.slug == 'complexity' %} lab-plot-related{% endif %}" aria-label="相关内容">
+  <a href="{{ ('/posts/' + visual.postSlug + '/') | url }}">阅读全文</a>
+  {% for problem in lab.problems %}
+    {% if problem.visualSlug == visual.slug %}
+      <a href="{{ ('/lab/oj/' + problem.slug + '/') | url }}">练习{{ problem.title | escape }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>

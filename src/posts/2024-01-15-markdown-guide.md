@@ -1,4 +1,5 @@
 ---
+eleventyExcludeFromCollections: true
 title: "Markdown 写作指南"
 draft: true
 date: 2024-01-15

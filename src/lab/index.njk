@@ -1,0 +1,19 @@
+---
+title: 实验室
+permalink: /lab/
+labLanding: true
+---
+{% from "components/edition-icons.njk" import icon %}
+<header class="strip-heading lab-welcome"><h1>实验室 <span>LAB</span></h1>
+<a href="{{ '/lab/showcase/' | url }}">前端作品 {{ icon("enter",18) }}</a></header>
+{% include "components/lab-shelf.njk" %}
+<div class="lab-directory">
+  <section><h2>编程练习</h2>
+    <a href="{{ '/lab/oj/' | url }}"><span>01</span>数据结构 · 两天复习 {{ study.items.length }} 题 {{ icon("arrow",18) }}</a>
+    {% for item in lab.problems %}<a href="{{ ('/lab/oj/' + item.slug + '/') | url }}"><span>0{{ loop.index + 1 }}</span>{{ item.title | escape }} {{ icon("arrow",18) }}</a>{% endfor %}
+  </section>
+  <section><h2>交互演示</h2>
+    {% for item in lab.visuals %}<a href="{{ ('/lab/visuals/' + item.slug + '/') | url }}"><span>0{{ loop.index }}</span>{{ item.title | escape }} {{ icon("arrow",18) }}</a>{% endfor %}
+    <a href="{{ '/lab/gradient/' | url }}"><span>0{{ (lab.visuals | length) + 1 }}</span>梯度下降 {{ icon("arrow",18) }}</a>
+  </section>
+</div>

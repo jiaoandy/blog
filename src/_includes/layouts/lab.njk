@@ -1,0 +1,30 @@
+---
+layout: layouts/base
+---
+{% set reviewPage = studyDirectory or problem.num %}
+{% if not reviewPage %}
+<div class="lab-mobile-notice">
+  <p>请在桌面浏览器中打开实验室。</p>
+  <a class="action action--solid" href="{{ '/' | url }}">返回博客首页</a>
+</div>
+{% endif %}
+<div class="lab-desktop{% if reviewPage %} lab-review{% endif %}">
+  {% if labSection %}
+    <nav class="lab-breadcrumb" aria-label="实验室导航">
+      <a class="lab-breadcrumb-home" href="{{ '/lab/' | url }}">实验室</a>
+      <ul>
+        <li><a href="{{ '/lab/oj/' | url }}"{% if labSection == 'oj' %} aria-current="{{ 'page' if page.url == '/lab/oj/' else 'location' }}"{% endif %}>在线编程</a></li>
+        <li><a href="{{ '/lab/visuals/' | url }}"{% if labSection == 'visuals' %} aria-current="{{ 'page' if page.url == '/lab/visuals/' else 'location' }}"{% endif %}>动态图解</a></li>
+        <li><a href="{{ '/lab/gradient/' | url }}"{% if labSection == 'gradient' %} aria-current="page"{% endif %}>AI 实验</a></li>
+        <li><a href="{{ '/lab/showcase/' | url }}"{% if labSection == 'showcase' %} aria-current="{{ 'page' if page.url == '/lab/showcase/' else 'location' }}"{% endif %}>前端作品</a></li>
+      </ul>
+    </nav>
+  {% endif %}
+  {{ content | safe }}
+</div>
+{% if reviewPage and labModule %}
+  <script type="module" src="{{ labModule | url }}"></script>
+{% elif labModule %}
+  <script type="module" src="{{ '/assets/js/lab/desktop.mjs' | url }}" data-lab-module="{{ labModule | url }}"></script>
+{% endif %}
+

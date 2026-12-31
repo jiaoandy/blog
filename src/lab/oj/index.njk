@@ -1,0 +1,73 @@
+---
+title: 在线编程 · 数据结构
+labSection: oj
+studyDirectory: true
+permalink: /lab/oj/
+---
+{% from "components/edition-icons.njk" import icon %}
+<header class="ds-head">
+  <div><span class="ds-kicker">DATA STRUCTURES　/　{{ study.items.length }} 题</span><h1 class="lab-title">数据结构<span>两天复习</span></h1></div>
+  <div class="ds-tools"><a href="#more">其他练习 ↓</a><a href="{{ '/lab/oj/playground/' | url }}">自由编程 {{ icon("enter",16) }}</a></div>
+</header>
+<div class="ds-index" data-index>
+  <aside class="ds-panel">
+    <div class="ds-meter" data-meter hidden>
+      <div><b>复习进度</b><span data-done></span></div>
+      <progress max="{{ study.items.length }}" value="0" aria-label="复习进度"></progress>
+      <div><span data-result></span><small>保存在本机</small></div>
+    </div>
+    <nav class="ds-jump" aria-label="按天跳转">
+      <a href="#day1">第一天 · {{ study.days[1] }} 题 ↓</a>
+      <a href="#day2">第二天 · {{ study.days[2] }} 题 ↓</a>
+    </nav>
+    <nav class="ds-chapters" aria-label="分类目录">
+      {% for day in [1,2] %}
+        <a class="ds-day" href="#day{{ day }}">第{{ '一' if day == 1 else '二' }}天 <span>{{ study.days[day] }} 题</span></a>
+        {% for group in study.groups %}{% if group.day == day %}
+        <a href="#{{ group.topic }}"><span>{{ group.order }}</span>{{ group.title }}</a>
+        {% endif %}{% endfor %}
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="ds-list">
+    <div class="ds-filters" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">全部 {{ study.items.length }}</button>
+      <button type="button" data-filter="todo" aria-pressed="false">未看</button>
+      <button type="button" data-filter="review" aria-pressed="false">待复习</button>
+      <span>点题名练习，点题解看思路</span>
+    </div>
+    <p data-empty role="status" hidden></p>
+    {% for day in [1,2] %}
+    <section id="day{{ day }}" class="ds-block">
+      <div class="ds-day-title"><span>DAY 0{{ day }}</span>{{ '线性结构与查找' if day == 1 else '树与图' }}</div>
+      {% for group in study.groups %}{% if group.day == day %}
+      {% set post = ('/posts/' + group.postSlug + '/') | url %}
+      <section id="{{ group.topic }}" class="ds-group">
+        <header><h2><span>{{ group.order }}</span><a href="{{ post }}">{{ group.title }}</a></h2><a href="{{ post }}">整篇题解 {{ icon("enter",14) }}</a></header>
+        <ul>
+        {% for q in group.items %}
+          <li data-row="{{ q.slug }}">
+            <a class="ds-task" href="{{ ('/lab/oj/' + q.slug + '/') | url }}"><span>{{ q.num }}</span><strong>{{ q.title | escape }}</strong>{{ icon("enter",14) }}</a>
+            <a class="ds-read" aria-label="{{ q.num }} {{ q.title | escape }}{% if traces[q.no] %}图解{% else %}题解{% endif %}" href="{{ post }}#q{{ q.num }}">{% if traces[q.no] %}{{ icon("play",12) }}图解{% else %}题解{% endif %}</a>
+            {% include "components/study-marks.njk" %}
+          </li>
+        {% endfor %}
+        </ul>
+      </section>
+      {% endif %}{% endfor %}
+    </section>
+    {% endfor %}
+    <div class="ds-bottom"><a href="#main-content">回到顶部 ↑</a></div>
+  </div>
+</div>
+<div class="lab-oj-index" id="more">
+  <section aria-labelledby="lab-problem-list">
+    <h2 id="lab-problem-list" class="lab-list-heading">其他练习</h2>
+    <ul class="lab-problem-list">
+      {% for problem in lab.problems %}
+        <li><a href="{{ ('/lab/oj/' + problem.slug + '/') | url }}"><strong>{{ problem.title | escape }}</strong><span>{{ problem.postSlug | escape }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <a class="lab-run-card" href="{{ '/lab/oj/playground/' | url }}"><span>C / C++</span><strong>自由编程</strong><span>用自定义输入运行程序</span></a>
+</div>

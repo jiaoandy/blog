@@ -1,14 +1,18 @@
 ---
 layout: layouts/base
+pageType: taxonomy
 title: 分类
 permalink: /categories/
 ---
 
 <div class="tags-index">
-  <h1 class="tags-index-title">所有分类</h1>
+  <header class="page-header">
+    <h1 class="page-title">所有分类</h1>
+    <p>共 {{ collections.allCategories | length }} 个分类</p>
+  </header>
 
   {% if collections.allCategories | length %}
-    <div class="tags-cloud">
+    <div class="taxonomy-links">
       {% for cat in collections.allCategories %}
         <a href="{{ ('/categories/' + (cat.name | slug) + '/') | url }}" class="tag-cloud-item">
           <span class="tag-cloud-name">{{ cat.name }}</span>

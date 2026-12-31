@@ -1,31 +1,85 @@
 ---
 layout: layouts/base
-pagination:
-  data: collections.posts
-  size: 5
-  alias: paginatedPosts
-permalink: "{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+pageType: home
+permalink: /
 ---
-
-<div class="home-intro">
-  <h1 class="home-title">{{ site.title }}</h1>
-  <p class="home-description">{{ site.description }}</p>
-</div>
-
-{% if collections.posts | length %}
-  <div class="post-list">
-    {% for post in paginatedPosts %}
-      {% include "components/article-card.njk" %}
-    {% endfor %}
+{% from "components/edition-icons.njk" import icon %}
+{% set chapters = [
+  { id: "main-content", label: "封面" },
+  { id: "articles", label: "文章" },
+  { id: "experiments", label: "实验室" },
+  { id: "work", label: "作品" }
+] %}
+<nav class="reader-dial" aria-label="首页章节" hidden>
+  <div class="dial-line" aria-hidden="true"></div>
+  {% for chapter in chapters %}
+    <a class="dial-stop" href="#{{ chapter.id }}" aria-label="{{ chapter.label }}" style="top:{{ loop.index0 * 100 / (chapters.length - 1) }}%">
+      <span class="dial-label">{{ chapter.label }}</span>
+      <span class="dial-index" aria-hidden="true">0{{ loop.index }}</span>
+    </a>
+  {% endfor %}
+  <div class="dial-head" role="slider" tabindex="0" aria-label="切换首页章节" aria-orientation="vertical"
+       aria-valuemin="1" aria-valuemax="{{ chapters.length }}" aria-valuenow="1" aria-valuetext="封面"
+       aria-describedby="dial-help" title="上下拖动切换章节">
+    <b aria-hidden="true">01</b>
   </div>
-  {% include "components/pagination.njk" %}
-{% else %}
-  <div class="empty-state">
-    <p>还没有文章，开始写作吧 ✍️</p>
-  </div>
-{% endif %}
+  <span id="dial-help" class="visually-hidden">上下拖动，松开后定位到最近的章节。也可以使用上下方向键切换。</span>
+</nav>
 
-{# slot: home.after — tag cloud, archive links, about blurb #}
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-copy">
+    <div class="eyebrow">COMPUTER SCIENCE <span>/</span> AI</div>
+    <h1 id="cover-title" aria-label="{{ site.title | escape }}">{% include "components/wordmark.njk" %}</h1>
+    <nav class="cover-actions" aria-label="首页入口">
+      <a href="#articles">近期文章 {{ icon("down",18) }}</a>
+      <a href="{{ '/lab/' | url }}">进入实验室 {{ icon("enter",16) }}</a>
+    </nav>
+  </div>
+  <figure class="cover-graph" data-cover>
+    <a href="{{ '/lab/gradient/' | url }}" class="surface-frame" aria-label="打开梯度下降实验"><div data-mesh></div></a>
+    <figcaption>
+      <a href="{{ '/lab/gradient/' | url }}" class="plot-title"><span>FIG. <b data-figure>01</b></span> 梯度下降 <i>/</i> <strong data-name aria-live="polite">多峰曲面</strong> {{ icon("enter",13) }}</a>
+      <div class="plot-switch" hidden>
+        <button aria-label="上一张曲面" type="button">{{ icon('arrow',17) }}</button>
+        <button aria-label="下一张曲面" type="button">{{ icon('arrow',17) }}</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="notes-block" id="articles" aria-labelledby="notes-title">
+  <header class="strip-heading">
+    <h2 id="notes-title">近期文章 <span>RECENT NOTES</span></h2>
+    <nav class="notes-links"><a href="{{ '/lab/oj/' | url }}">数据结构 · {{ study.items.length }} 题 {{ icon("enter",16) }}</a><a href="{{ '/archive/' | url }}">全部文章 {{ icon("arrow") }}</a></nav>
+  </header>
+  <div class="note-rows">
+    {% set heading = 'h3' %}
+    {% for post in collections.posts.slice(0, 3) %}{% include "components/note-row.njk" %}{% endfor %}
+  </div>
+</section>
+
+<section class="experiment-block" id="experiments" aria-labelledby="experiment-title">
+  <header class="strip-heading">
+    <h2 id="experiment-title">实验室 <span>LAB</span></h2>
+    <a href="{{ '/lab/' | url }}">进入实验室 {{ icon('arrow') }}</a>
+  </header>
+  {% include "components/lab-shelf.njk" %}
+</section>
+
+<section class="work-block" id="work" aria-labelledby="work-title">
+  <header class="strip-heading">
+    <h2 id="work-title">前端作品 <span>SHOWCASE</span></h2>
+    <a href="{{ '/lab/showcase/' | url }}">全部作品 {{ icon('arrow') }}</a>
+  </header>
+  {% set work = lab.works[0] %}
+  {% if work %}
+  <a class="work-strip" href="{{ ('/lab/showcase/' + work.slug + '/') | url }}">
+    <div><strong>{{ work.title | escape }}</strong><span>{{ work.description | escape }} {{ icon("enter",16) }}</span></div>
+    {% for shot in work.shots.slice(0, 3) %}<img loading="lazy" src="{{ shot.src | url }}" width="{{ shot.width }}" height="{{ shot.height }}" alt="{{ shot.alt | escape }}">{% endfor %}
+  </a>
+  {% endif %}
+</section>
+
 {% for id in modules | slot("home.after") %}
   {% include "modules/" + id + "/index.njk" %}
 {% endfor %}

@@ -1,0 +1,36 @@
+<script>
+(() => {
+  const desktop = matchMedia("(width > 48rem) and ((hover: hover) or (pointer: fine) or (pointer: none))");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (!desktop.matches || !motion.matches || document.hidden || navigation?.type !== "navigate") return;
+
+  const lab = new URL("{{ '/lab/' | url }}", location.href);
+  const from = document.referrer ? new URL(document.referrer) : null;
+  if (from?.origin === lab.origin &&
+      (from.pathname.startsWith(lab.pathname) || from.pathname === lab.pathname.slice(0, -1))) return;
+
+  const root = document.documentElement;
+  const events = new AbortController();
+  const options = { capture: true, signal: events.signal };
+  function dismiss() {
+    root.classList.remove("lab-entering");
+    events.abort();
+  }
+
+  document.addEventListener("animationend", event => {
+    if (event.animationName === "lab-shutters-open") dismiss();
+  }, options);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Tab" || event.key === "Escape") dismiss();
+  }, options);
+  document.addEventListener("pointerdown", dismiss, options);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) dismiss();
+  }, options);
+  desktop.addEventListener("change", dismiss, options);
+  motion.addEventListener("change", dismiss, options);
+  window.addEventListener("pagehide", dismiss, options);
+  root.classList.add("lab-entering");
+})();
+</script>

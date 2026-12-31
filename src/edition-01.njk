@@ -1,0 +1,161 @@
+---
+layout: layouts/base
+pageType: home
+permalink: /showcase/edition-01/
+classic: true
+title: 初版首页 · 芯片拆解
+eleventyExcludeFromCollections: true
+---
+
+{% set timelineLimit = 3 %}
+{% set recentCount = timelineLimit if collections.posts.length > timelineLimit else collections.posts.length %}
+{% set nextPost = collections.posts[timelineLimit] %}
+{% set sidebarModules = modules | slot("home.sidebar") %}
+{% set topicSidebar %}
+  {% for id in sidebarModules %}
+    {% include "modules/" + id + "/index.njk" %}
+  {% endfor %}
+{% endset %}
+{% set hasTopics = (collections.allCategories | length) or (topicSidebar | trim | length) %}
+
+{% include "components/engineering-sheet.njk" %}
+{% include "components/home-rail.njk" %}
+
+<div class="masthead-scene" data-assembly-scene>
+  <section class="masthead" aria-labelledby="masthead-title">
+    <h1 class="masthead-title" id="masthead-title" tabindex="-1" data-rail-focus
+        aria-label="{{ site.title | escape }} · 初版首页">
+      {% for word in ["STACK", "TRACE"] %}
+        <span class="masthead-line{% if loop.last %} masthead-line--offset{% endif %}" aria-hidden="true">
+          <span class="masthead-word">{{ word }}</span>
+        </span>
+      {% endfor %}
+    </h1>
+    <nav class="masthead-actions" aria-label="封面目录">
+      {% if recentCount %}
+        <a href="#articles">最新文章 <span aria-hidden="true">↓</span></a>
+      {% endif %}
+      <a href="{{ '/lab/' | url }}">实验室 <span aria-hidden="true">→</span></a>
+    </nav>
+    <figure class="masthead-figure">
+      <a class="masthead-image-link" href="{{ '/lab/' | url }}" aria-label="从芯片拆解图进入实验室"
+         aria-describedby="chip-assembly-title">
+        <div class="masthead-window">
+          {% include "components/chip-assembly.njk" %}
+          {% include "components/chip-schematic.njk" %}
+          <span class="assembly-instruction" aria-hidden="true">
+            <span data-assembly-stage>装配</span><span class="assembly-prompt">↓ 滚动拆解</span>
+          </span>
+        </div>
+        <span class="cover-arrow" aria-hidden="true">→</span>
+      </a>
+    </figure>
+  </section>
+</div>
+
+<div class="index-transfer" data-index-transfer aria-hidden="true">
+  <svg width="100%" height="100%" focusable="false">
+    <path id="home-trace-route" pathLength="1"/>
+    <use class="index-transfer-signal" href="#home-trace-route"/>
+  </svg>
+</div>
+
+<section class="home-feed" id="articles" tabindex="-1" aria-labelledby="articles-heading">
+  <header class="section-heading">
+    <div>
+      <h2 id="articles-heading" tabindex="-1" data-rail-focus>文章索引</h2>
+      {% if recentCount %}
+        <div class="index-overview">
+          <p data-home-index-status>最近 {{ recentCount }} 篇</p>
+          <a class="index-filter-link" href="#article-filters" data-home-filter-jump hidden>筛选 <span aria-hidden="true">↓</span></a>
+        </div>
+      {% endif %}
+    </div>
+    <div class="index-clock" hidden>
+      <span>北京时间</span>
+      <time data-index-clock></time>
+    </div>
+  </header>
+  {% if recentCount %}
+    <div class="timeline-track" id="home-timeline" data-timeline-track data-post-limit="{{ timelineLimit }}">
+      <div class="timeline-rail" aria-hidden="true"></div>
+      <ol class="home-timeline" role="list" aria-label="时间自下向上，最新文章在顶部">
+        {% set cardHeading = 'h3' %}
+        {% set hideCardDate = true %}
+        {% for post in collections.posts %}
+          <li class="timeline-entry" data-timeline-entry data-category="{{ post.data.category | default('') | escape }}"
+              data-tags="{{ post.data.tags | default([]) | dump | escape }}"{% if loop.index > recentCount %} hidden{% endif %}>
+            {% if post.date %}
+              {% set published = post.date | isoDate %}
+              <time class="timeline-date" datetime="{{ published }}">
+                <span class="timeline-year">{{ published.slice(0, 4) }}</span>
+                <span class="timeline-day">{{ published.slice(5, 10) | replace("-", ".") }}</span>
+              </time>
+            {% endif %}
+            <span class="timeline-mark" aria-hidden="true"></span>
+            {% set featured = loop.first %}
+            {% set ordinal = loop.index %}
+            {% include "components/article-card.njk" %}
+          </li>
+        {% endfor %}
+        <li class="timeline-entry timeline-entry--archive" data-timeline-more{% if not nextPost %} hidden{% endif %}>
+          {% set published = nextPost.date | isoDate if nextPost.date else '' %}
+          <time class="timeline-date"{% if published %} datetime="{{ published }}"{% else %} hidden{% endif %} aria-hidden="true">
+            <span class="timeline-year">{{ published.slice(0, 4) }}</span>
+            <span class="timeline-day">{{ published.slice(5, 10) | replace("-", ".") }}</span>
+          </time>
+          <span class="timeline-mark" aria-hidden="true"></span>
+          <a class="timeline-archive" href="{{ '/archive/' | url }}">
+            <span class="timeline-preview" aria-hidden="true">{{ nextPost.data.title | default('') | escape }}</span>
+            <span class="timeline-archive-label">阅读所有文章</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+    <p class="empty-state home-filter-empty" data-home-filter-empty hidden>这个分类和标签下没有文章。</p>
+  {% else %}
+    <p class="empty-state">还没有文章。</p>
+  {% endif %}
+</section>
+
+{% if hasTopics %}
+  <div class="home-filter-region" id="article-filters" tabindex="-1" role="region" aria-label="文章筛选" data-home-filters>
+    <div class="home-filter-readout" data-home-filter-readout hidden>
+      <p data-home-filter-status data-rail-focus role="status" tabindex="-1">选择分类或标签</p>
+      <a href="#articles" data-home-filter-results>查看结果 <span aria-hidden="true">↑</span></a>
+      <button type="button" data-home-filter-clear hidden>清除筛选</button>
+    </div>
+    <div class="home-topics">
+      {% if collections.allCategories | length %}
+        <aside class="module module--categories" aria-label="文章分类">
+          <details class="category-drawer" data-category-drawer>
+            <summary>
+              <span class="drawer-label">
+                <span>文章分类</span>
+                <span class="drawer-count">{{ collections.allCategories | length }} 个分类</span>
+              </span>
+              <span class="drawer-grip" aria-hidden="true"></span>
+            </summary>
+            <div class="drawer-tray" role="region" aria-label="分类列表" tabindex="0">
+              <ul class="topic-list">
+                {% for category in collections.allCategories %}
+                  <li><a href="{{ ('/categories/' + (category.name | slug) + '/') | url }}"
+                         data-home-filter="category" data-filter-value="{{ category.name | escape }}">
+                    <span class="drawer-row-index" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                    <span class="drawer-row-name">{{ category.name }}</span>
+                    <span>{{ category.count }} 篇</span>
+                  </a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          </details>
+        </aside>
+      {% endif %}
+      {{ topicSidebar | safe }}
+    </div>
+  </div>
+{% endif %}
+
+{% for id in modules | slot("home.after") %}
+  {% include "modules/" + id + "/index.njk" %}
+{% endfor %}

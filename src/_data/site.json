@@ -1,10 +1,14 @@
 {
-  "title": "My Blog",
-  "description": "A personal blog about technology and life",
+  "title": "STACK TRACE",
+  "description": "计算机科学与 AI 学习笔记，算法图解和交互实验",
+  "homeIntro": {
+    "cover": "/assets/images/processor-stack.jpg",
+    "background": { "poster": "/assets/images/scroll-board.jpg" }
+  },
   "url": "https://jiaoandy.github.io/blog",
   "baseUrl": "/blog/",
   "author": {
-    "name": "Author",
+    "name": "STACK TRACE",
     "email": ""
   },
   "defaultLanguage": "zh-CN",

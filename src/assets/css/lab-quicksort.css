@@ -1,0 +1,167 @@
+.sort-visual { --sort-size: 8; min-width: 0; }
+
+.sort-stage {
+  --sort-gap: clamp(0.25rem, 1.15vw, 0.9rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.45rem, 4vw, 3.6rem) clamp(0.75rem, 4vw, 3.5rem);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-paper);
+  background-image: linear-gradient(rgb(36 33 28 / 0.065) 1px, transparent 1px),
+                    linear-gradient(90deg, rgb(36 33 28 / 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.sort-pointers,
+.sort-slots,
+.sort-brackets {
+  display: grid;
+  grid-template-columns: repeat(var(--sort-size), minmax(0, 1fr));
+  gap: var(--sort-gap);
+  width: min(100%, 53rem);
+}
+
+.sort-pointers { grid-template-rows: 1.55rem; margin-bottom: clamp(0.45rem, 1.8vw, 1.55rem); }
+.sort-pointer {
+  position: relative;
+  z-index: 3;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  min-width: 1.45rem;
+  padding: 0.08rem 0.22rem;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+  font: 750 0.93rem/1.2 var(--font-code);
+}
+.sort-pointer::after {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 0.38rem;
+  background: var(--color-border-strong);
+  content: "";
+}
+.sort-pointer--left[data-scanning] { background: #9bc4c7; }
+.sort-pointer--right[data-scanning] { background: #edcf84; }
+.sort-pointers[data-overlap] .sort-pointer--left { justify-self: start; }
+.sort-pointers[data-overlap] .sort-pointer--right { justify-self: end; }
+
+.sort-slot {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1;
+  outline: 1px dashed var(--color-border);
+}
+.sort-tile {
+  --tile-fill: #e9e1cf;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  background: var(--tile-fill);
+  box-shadow: 3px 3px 0 var(--color-border-strong);
+  color: var(--color-text);
+  font: 800 clamp(0.86rem, 2.7vw, 2.35rem)/1 var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+.sort-tile[data-tone="1"] { --tile-fill: #c4d6d0; }
+.sort-tile[data-tone="2"] { --tile-fill: #e9d5ab; }
+.sort-tile[data-tone="3"] { --tile-fill: #d1d7df; }
+.sort-tile[data-outside] { opacity: 0.59; box-shadow: none; }
+.sort-tile[data-left] { --tile-fill: #9bc4c7; border-top-width: 3px; }
+.sort-tile[data-right] { --tile-fill: #edcf84; border-bottom-width: 3px; }
+.sort-tile[data-pivot] { --tile-fill: var(--color-signal); z-index: 1; outline: 2px solid var(--color-border-strong); outline-offset: -4px; }
+.sort-tile[data-sorted] { --tile-fill: #bdd0c7; }
+
+.sort-brackets {
+  grid-template-rows: 0.54rem;
+  margin-top: clamp(0.65rem, 2vw, 1.7rem);
+}
+.sort-bracket { grid-row: 1; border: solid var(--color-border-strong); border-width: 0 1px 2px; }
+.sort-bracket--left { border-color: var(--color-series); }
+.sort-bracket--right { border-color: var(--color-primary); }
+
+.sort-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem clamp(0.6rem, 1.7vw, 1.4rem);
+  margin-block: 0.85rem 0.65rem;
+}
+.sort-toolbar label { display: flex; gap: 0.6rem; align-items: center; font-size: 0.94rem; white-space: nowrap; }
+.sort-toolbar select {
+  appearance: none;
+  min-height: 2.65rem;
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2324211c' stroke-width='1.6'/%3E%3C/svg%3E") right 0.6rem center / 0.72rem no-repeat;
+  color: var(--color-text);
+  font: inherit;
+}
+.sort-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.sort-phase { margin-inline-start: auto; color: var(--color-text-secondary); font-size: 0.94rem; }
+
+.sort-timeline { display: flex; gap: 0.8rem; align-items: center; }
+.sort-timeline label { display: flex; align-items: center; flex: 1; gap: 0.8rem; min-width: 0; white-space: nowrap; }
+.sort-timeline input { width: 100%; min-width: 0; accent-color: var(--color-primary); }
+.sort-timeline output { min-width: 4.25rem; text-align: right; font: 700 0.88rem/1.35 var(--font-code); }
+
+.lab-document .sort-stage {
+  background-color: #1e201c;
+  background-image: linear-gradient(#9a9a9123 1px, transparent 1px),
+                    linear-gradient(90deg, #9a9a9123 1px, transparent 1px);
+}
+
+.lab-document .sort-tile {
+  --tile-fill: #383a33;
+  border-color: #83847b;
+  box-shadow: 3px 4px 0 #0b0c0a;
+  color: #f7f5ec;
+}
+
+.lab-document .sort-tile[data-tone="1"] { --tile-fill: #41413c; }
+.lab-document .sort-tile[data-tone="2"] { --tile-fill: #4b4b42; }
+.lab-document .sort-tile[data-tone="3"] { --tile-fill: #343631; }
+.lab-document .sort-tile[data-outside] { opacity: 0.7; box-shadow: none; }
+.lab-document .sort-tile[data-left],
+.lab-document .sort-pointer--left[data-scanning] { background-color: #315b5e; }
+.lab-document .sort-tile[data-right],
+.lab-document .sort-pointer--right[data-scanning] { background-color: #665742; }
+.lab-document .sort-tile[data-pivot] { background-color: var(--color-signal); color: var(--color-signal-ink); }
+.lab-document .sort-tile[data-sorted] { background-color: #375753; }
+
+.lab-document .sort-toolbar select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c3d4d4' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.lab-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.article-experiment .sort-visual { padding: clamp(0.55rem, 2vw, 1rem); }
+.article-experiment .sort-stage { padding: clamp(0.75rem, 2.85vw, 1.65rem) clamp(0.35rem, 2vw, 1.15rem); }
+.article-experiment .sort-tile { font-size: clamp(0.8rem, 2.4vw, 1.55rem); }
+
+@media (max-width: 34rem) {
+  .article-experiment .sort-tile { box-shadow: 1px 1px 0 var(--color-border-strong); }
+  .sort-pointers[data-overlap] .sort-pointer { min-width: 0.85rem; padding-inline: 0; }
+}
+
+@media (forced-colors: active) {
+  .sort-tile[data-pivot],
+  .sort-pointer[data-scanning] { outline: 2px solid Highlight; }
+}

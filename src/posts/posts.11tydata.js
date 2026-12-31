@@ -12,6 +12,14 @@
 
 module.exports = {
   eleventyComputed: {
+    labArticle({ page, lab, study }) {
+      const visuals = lab.visuals.filter(visual => visual.postSlug === page.fileSlug);
+      return {
+        problems: study.problems.filter(problem => problem.postSlug === page.fileSlug),
+        visuals,
+        inline: visuals.find(visual => visual.inline) || null,
+      };
+    },
     // Must be a function so it receives the resolved data chain
     permalink(data) {
       if (data.draft && !data.isDev) {

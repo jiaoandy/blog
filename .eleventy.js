@@ -10,8 +10,9 @@ const loadConfig = require("./config");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/css");
-  eleventyConfig.addPassthroughCopy("src/assets/js");
-  eleventyConfig.addPassthroughCopy("src/assets/images");
+  eleventyConfig.addPassthroughCopy({ "node_modules/katex/dist/fonts": "assets/css/fonts" });
+  eleventyConfig.addPassthroughCopy("src/assets/js", { concurrency: 1 });
+  eleventyConfig.addPassthroughCopy("src/assets/images", { concurrency: 1 });
 
   // Expose dev mode so templates can hide drafts in production
   eleventyConfig.addGlobalData(

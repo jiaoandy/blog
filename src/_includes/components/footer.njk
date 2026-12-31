@@ -1,9 +1,13 @@
-<footer class="site-footer">
+<footer class="site-footer"{% if pageType == 'home' %} id="site-footer" tabindex="-1"{% endif %}>
   <div class="footer-inner">
-    <p class="footer-text">
-      &copy; {% currentYear %} {{ site.author.name }}. Powered by <a href="https://www.11ty.dev/">Eleventy</a>.
+    <p class="footer-text"{% if pageType == 'home' %} tabindex="-1" data-rail-focus{% endif %}>
+      &copy; {% currentYear %} {{ site.author.name | escape }}
     </p>
     <div class="footer-links">
+      <a href="{{ '/about/' | url }}" class="footer-link">关于本站</a>
+      <a href="{{ '/categories/' | url }}" class="footer-link">分类</a>
+      <a href="{{ '/tags/' | url }}" class="footer-link">标签</a>
+      <a href="{{ '/feed.xml' | url }}" class="footer-link">RSS 订阅</a>
       {% if social.github %}
         <a href="{{ social.github }}" class="footer-link" target="_blank" rel="noopener">GitHub</a>
       {% endif %}

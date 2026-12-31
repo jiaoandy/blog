@@ -1,0 +1,19 @@
+---
+title: 动态图解
+labSection: visuals
+permalink: /lab/visuals/
+---
+<header class="lab-page-heading"><h1 class="lab-title">动态图解</h1></header>
+<ul class="lab-project-list">
+  {% for visual in lab.visuals %}
+    <li>
+      <a class="lab-project" href="{{ ('/lab/visuals/' + visual.slug + '/') | url }}">
+        <div class="lab-project-heading">
+          <strong>{{ visual.title | escape }}</strong>
+          <span>{{ visual.description | escape }}</span>
+        </div>
+        {% if visual.preview %}{% include visual.preview %}{% endif %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

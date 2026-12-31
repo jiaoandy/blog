@@ -1,0 +1,40 @@
+<div id="practice" class="ds-intro">
+<div class="ds-menu"><a href="{{ '/lab/oj/' | url }}#{{ group.topic }}">← 两天复习</a><span>第 {{ group.day }} 天　/　{{ group.items.length }} 题</span><button type="button" data-fold hidden>展开全部代码</button></div>
+<p>{{ group.hint | escape }}</p>
+{% if group.items[0].type %}<pre data-code-sample="公共定义"><code class="language-cpp">{{ group.items[0].type | escape }}</code></pre>{% endif %}
+</div>
+
+{% for q in group.items %}
+{% set oj = ('/lab/oj/' + q.slug + '/') | url %}
+<section class="ds-question">
+<h2 id="q{{ q.num }}"><span>{{ q.num }}</span> {{ q.title | escape }}</h2>
+<p class="ds-ask">{{ q.description | escape }}</p>
+<div class="ds-method">{{ q.method | escape }}</div>
+<ol>{% for step in q.steps %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+{% if traces[q.no] %}
+<figure class="ds-figure" data-trace aria-label="{{ q.title | escape }}步骤图">
+<div class="ds-frames" aria-live="polite">
+{% for frame in traces[q.no] %}
+<div class="ds-frame"{% if not loop.first %} hidden{% endif %}>{{ frame.svg | safe }}<div>{{ frame.note | escape }}</div></div>
+{% endfor %}
+</div>
+<figcaption><span>分步图解</span><button type="button" data-delta="-1" disabled aria-label="上一步">←</button><output>1 / {{ traces[q.no].length }}</output><button type="button" data-delta="1" aria-label="下一步">下一步 →</button></figcaption>
+</figure>
+{% endif %}
+<p class="ds-trap"><b>留意</b>{{ q.trap | escape }}</p>
+<div class="ds-cost"><span>时间 {{ q.time | escape }}</span><span>空间 {{ q.space | escape }}</span></div>
+<details class="ds-code">
+<summary>查看注释代码 <span>C++17</span></summary>
+
+```cpp
+{{ q.core | safe }}
+```
+
+<a class="example-link" href="{{ oj }}?example={{ q.slug }}">在 OJ 打开 ↗</a>
+
+</details>
+<div class="ds-actions"><a class="ds-try" href="{{ oj }}">自己写 ↗</a><a class="ds-answer" href="{{ oj }}?example={{ q.slug }}">试跑题解</a>{% include "components/study-marks.njk" %}</div>
+</section>
+
+{% endfor %}
+<nav class="ds-menu"><a href="{{ '/lab/oj/' | url }}#{{ group.topic }}">← 复习目录</a>{% if group.next %}<a href="{{ ('/posts/ds-' + group.next + '/') | url }}">下一篇 · {{ study.byTopic[group.next].title }} →</a>{% else %}<a href="{{ '/lab/oj/' | url }}#review">回看待复习的题 →</a>{% endif %}</nav>

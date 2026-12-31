@@ -1,0 +1,44 @@
+{% if problem %}
+  {% if problem.source %}<template data-example-id="{{ problem.slug }}">{{ problem.source | escape }}</template>{% endif %}
+  {% for key, example in solutions %}
+    {% if example.problem == problem.slug %}<template data-example-id="{{ key }}">{{ example.source | escape }}</template>{% endif %}
+  {% endfor %}
+{% endif %}
+<div class="oj-editor">
+  <div class="oj-editor-bar">
+    <label for="oj-source">源代码</label>
+    <div class="oj-storage">
+      <span data-draft-note></span>
+      <button type="button" data-draft-clear hidden>清除草稿</button>
+      <a href="{{ page.url | url }}" data-draft-return hidden>返回我的草稿</a>
+    </div>
+    <div class="oj-language">
+      <label for="oj-language">语言</label>
+      <select id="oj-language" data-oj-language>
+        <option value="cpp">C++17</option>
+        <option value="c">C17</option>
+      </select>
+    </div>
+  </div>
+  <textarea id="oj-source" data-oj-source wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">{% if problem.starter %}{{ problem.starter | escape }}{% else %}#include &lt;iostream&gt;
+
+int main() {
+    return 0;
+}
+{% endif %}</textarea>
+</div>
+<div class="oj-console">
+  <label for="oj-stdin">标准输入</label>
+  <textarea id="oj-stdin" data-oj-stdin rows="3" spellcheck="false" autocapitalize="off">{% if problem %}{{ problem.samples[0].input | escape }}{% endif %}</textarea>
+  <div class="oj-actions">
+    <button type="button" class="action action--solid" data-oj-run disabled>运行</button>
+    {% if problem %}<button type="button" class="action" data-oj-judge disabled>判题</button>{% endif %}
+    <button type="button" class="action" data-oj-stop hidden>停止</button>
+  </div>
+  <progress data-oj-progress aria-label="编译器加载进度" hidden></progress>
+  <section class="oj-result" aria-label="运行结果">
+    <p class="oj-status" data-oj-status role="status"></p>
+    <div data-oj-results></div>
+  </section>
+  <noscript><p>编译和运行需要启用 JavaScript。</p></noscript>
+</div>

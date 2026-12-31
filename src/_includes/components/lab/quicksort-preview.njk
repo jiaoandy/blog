@@ -1,0 +1,5 @@
+<div class="lab-sort-preview" aria-hidden="true">
+  {% for value in visual.presets[0].values %}
+    <span{% if loop.index == 4 %} class="lab-sort-preview-pivot"{% endif %}>{{ value }}</span>
+  {% endfor %}
+</div>

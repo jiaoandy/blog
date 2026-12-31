@@ -1,0 +1,54 @@
+.article-experiment {
+  min-width: 0;
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.article-experiment summary {
+  padding: 0.64rem 0.85rem;
+  font-weight: 690;
+  cursor: pointer;
+}
+
+.article-experiment summary::marker { color: var(--color-primary); }
+.article-experiment[open] summary { background: var(--color-accent-surface); }
+.summary-close,
+.article-experiment[open] .summary-open { display: none; }
+.article-experiment[open] .summary-close { display: inline; }
+
+.article-experiment .experiment { padding: 0.9rem; border-top: 1px solid var(--color-border-strong); }
+.experiment-heading { margin-bottom: 0.8rem; }
+.experiment-heading h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.75rem); letter-spacing: -0.04em; }
+.experiment-heading p { margin: 0.43rem 0 0; color: var(--color-text-secondary); }
+
+.complexity-stage {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  padding: clamp(0.65rem, 2vw, 1.1rem);
+}
+
+.complexity-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.65rem; }
+.complexity-controls input { width: 100%; min-width: 0; margin: 0; }
+.complexity-controls label { font-size: 0.875rem; color: var(--color-text-secondary); }
+.complexity-controls output { font: 700 0.875rem/1.4 var(--font-code); }
+.complexity-plot { display: block; width: 100%; height: auto; margin-block: 0.45rem; color: var(--color-text); }
+.complexity-plot path { fill: none; }
+.plot-axis { stroke: currentColor; stroke-width: 2; }
+.plot-grid { stroke: var(--color-border); stroke-width: 1; }
+.plot-guide { stroke: var(--color-border-strong); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.plot-ticks { fill: var(--color-text-secondary); font: 18px var(--font-code); }
+.plot-log { --curve-color: var(--color-series); --curve-pattern: 3 5; }
+.plot-linear { --curve-color: var(--color-text); --curve-pattern: 10 4; }
+.plot-square { --curve-color: var(--color-primary); --curve-pattern: none; }
+[data-curve] { stroke: var(--curve-color); stroke-width: 3; stroke-dasharray: var(--curve-pattern); }
+[data-endpoint] { fill: var(--curve-color); }
+.complexity-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 1px solid var(--color-border-strong); }
+.complexity-values div { padding: 0.42rem 0.52rem; border-top: 3px solid var(--curve-color); font-family: var(--font-code); }
+.complexity-values div + div { border-left: 1px solid var(--color-border-strong); }
+.complexity-values dt { font-size: 0.875rem; }
+.complexity-values dd { margin: 0; font-weight: 720; }
+
+@media (max-width: 42rem) {
+  .plot-ticks { font-size: 22px; }
+}

@@ -1,57 +1,88 @@
 <!DOCTYPE html>
-<html lang="{{ site.defaultLanguage | default('zh-CN') }}">
+<html lang="{{ site.defaultLanguage | default('zh-CN') }}"{% if pageType == 'lab' %} class="lab-document"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{{ description | default(site.description) }}">
-  <title>{% if title %}{{ title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ description | default(site.description) | escape }}">
+  <title>{% if title %}{{ title | escape }} — {% endif %}{{ site.title | escape }}</title>
 
-  {# SEO meta tags #}
-  <meta property="og:title" content="{% if title %}{{ title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{{ description | default(site.description) }}">
+  <meta property="og:title" content="{% if title %}{{ title | escape }} — {% endif %}{{ site.title | escape }}">
+  <meta property="og:description" content="{{ description | default(site.description) | escape }}">
   <meta property="og:type" content="{% if pageType == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
   {% if ogImage %}<meta property="og:image" content="{{ site.url }}{{ ogImage }}">{% endif %}
-
-  {# RSS feed #}
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="{{ '/feed.xml' | url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/stack-mark.svg' | url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/katex.css' | url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/prism.css' | url }}">
-
-  {# Stylesheets declared by enabled modules #}
+  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | url }}">
+  {% if pageType == 'post' or pageType == 'page' %}
+    <link rel="stylesheet" href="{{ '/assets/css/katex.css' | url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/prism.css' | url }}">
+  {% endif %}
+  {% if pageType == 'lab' %}
+    <link rel="stylesheet" href="{{ '/assets/css/lab.css' | url }}">
+  {% endif %}
+  {% if labSection == 'oj' %}
+    <link rel="stylesheet" href="{{ '/assets/css/lab-oj.css' | url }}">
+  {% endif %}
+  {% if labArticle.inline and labArticle.inline.slug != 'complexity' %}
+    <link rel="stylesheet" href="{{ '/assets/css/article-experiments.css' | url }}">
+  {% endif %}
+  {% if labVisualStyle or labArticle.inline.stylesheet %}
+    <link rel="stylesheet" href="{{ (labVisualStyle or labArticle.inline.stylesheet) | url }}">
+  {% endif %}
   {% for href in modules | moduleAssets("styles") %}
     <link rel="stylesheet" href="{{ href | url }}">
   {% endfor %}
-
+  <link rel="stylesheet" href="{{ '/assets/css/edition.css' | url }}">
+  {% if studyTopic or labSection == 'oj' %}
+    <link rel="stylesheet" href="{{ '/assets/css/study.css' | url }}">
+    <script type="module" src="{{ '/assets/js/study.mjs' | url }}"></script>
+  {% endif %}
+  {% if classic %}
+    <script>document.documentElement.classList.add('home-motion-js');</script>
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home-rail.css' | url }}">
+  {% elif pageType == 'home' or labLanding or labSection == 'gradient' %}
+    <link rel="stylesheet" href="{{ '/assets/css/front.css' | url }}">
+    {% if not labLanding %}<link rel="modulepreload" href="{{ '/assets/js/lab/surface.mjs' | url }}">{% endif %}
+  {% endif %}
   {% include "partials/theme-vars.njk" %}
-
-  {# slot: head — meta, preloads, module-owned <head> content #}
   {% for id in modules | slot("head") %}
     {% include "modules/" + id + "/index.njk" %}
   {% endfor %}
 </head>
-<body>
+<body{% if pageType == 'home' %} class="home-page"{% endif %}>
+  <div class="page-progress{% if pageType == 'post' %} page-progress--post{% endif %}" data-page-progress aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-
   {% include "components/header.njk" %}
 
-  <main class="main-content" id="main-content">
+  <main class="main-content{% if pageType %} main-content--{{ pageType }}{% endif %}" id="main-content" tabindex="-1">
     {{ content | safe }}
   </main>
 
   {% include "components/footer.njk" %}
+  {% include "components/command-panel.njk" %}
 
-  <script src="{{ '/assets/js/main.js' | url }}"></script>
-
-  {# Scripts declared by enabled modules #}
+  <script type="module" src="{{ '/assets/js/shell.mjs' | url }}"></script>
+  <script type="module" src="{{ '/assets/js/motion.mjs' | url }}"></script>
+  {% if classic %}
+    <script type="module" src="{{ '/assets/js/home-motion.mjs' | url }}"></script>
+    <script type="module" src="{{ '/assets/js/masthead.mjs' | url }}"></script>
+  {% elif pageType == 'home' %}
+    <script type="module" src="{{ '/assets/js/cover.mjs' | url }}"></script>
+  {% endif %}
+  {% if pageType == 'post' or pageType == 'page' %}
+    <script type="module" src="{{ '/assets/js/reader.mjs' | url }}"></script>
+  {% endif %}
+  {% if labArticle.inline.module %}
+    <script type="module" src="{{ labArticle.inline.module | url }}"></script>
+  {% endif %}
   {% for src in modules | moduleAssets("scripts") %}
     <script src="{{ src | url }}" defer></script>
   {% endfor %}
-
-  {# slot: body.end — widgets that must run after the document is parsed #}
   {% for id in modules | slot("body.end") %}
     {% include "modules/" + id + "/index.njk" %}
   {% endfor %}

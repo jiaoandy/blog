@@ -1,35 +1,62 @@
 ---
 layout: layouts/base
 ---
-{# slot: post.before — TOC, reading time, notices #}
-{% for id in modules | slot("post.before") %}
-  {% include "modules/" + id + "/index.njk" %}
-{% endfor %}
-
-<article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ title }}</h1>
-    <div class="post-meta">
-      {% if date %}
-        <time class="post-date" datetime="{{ date | isoDate }}">{{ date | formatDate(site.dateFormat) }}</time>
-      {% endif %}
-      {% if category %}
-        <a class="post-category" href="{{ ('/categories/' + (category | slug) + '/') | url }}">{{ category }}</a>
-      {% endif %}
-      {% if type %}
-        <span class="post-type">{{ type }}</span>
-      {% endif %}
-      {% if tags and tags | length %}
-        {% include "components/tag-list.njk" %}
-      {% endif %}
+<div class="post-frame">
+  <aside class="post-rail" aria-label="文章导航">
+    {% if studyTopic %}<a class="action" href="{{ '/lab/oj/' | url }}#{{ studyTopic }}">← 复习目录</a>{% else %}<a class="action" href="{{ '/archive/' | url }}">文章索引</a>{% endif %}
+    <div class="reading-map" data-reading-map hidden>
+      <progress max="100" value="0" data-reading-progress aria-label="阅读进度"></progress>
+      <nav data-reading-links aria-label="文章目录"></nav>
     </div>
-  </header>
-  <div class="post-content">
-    {{ content | safe }}
-  </div>
-</article>
+  </aside>
 
-{# slot: post.after — related posts, prev/next, comments #}
-{% for id in modules | slot("post.after") %}
-  {% include "modules/" + id + "/index.njk" %}
-{% endfor %}
+  <div class="post-main">
+    {% for id in modules | slot("post.before") %}
+      {% include "modules/" + id + "/index.njk" %}
+    {% endfor %}
+
+    <article class="post" data-reading-article>
+      <header class="post-header">
+        <div class="post-meta">
+          {% if category %}<a class="post-category" href="{{ ('/categories/' + (category | slug) + '/') | url }}">{{ category }}</a>{% endif %}
+          {% if date %}<time class="post-date" datetime="{{ date | isoDate }}">{{ date | formatDate(site.dateFormat) }}</time>{% endif %}
+          {% if type %}<span class="post-type">{{ type }}</span>{% endif %}
+        </div>
+        <h1 class="post-title">{{ title }}</h1>
+        {% if description and description != title %}<p class="post-description">{{ description }}</p>{% endif %}
+        {% if tags and tags | length %}{% include "components/tag-list.njk" %}{% endif %}
+      </header>
+
+      {% if labArticle.problems.length and not studyTopic %}
+        <nav class="post-lab-links" id="practice" aria-label="编程练习">
+          <strong>配套练习</strong>
+          {% for problem in labArticle.problems %}
+            <a class="action" href="{{ ('/lab/oj/' + problem.slug + '/') | url }}">{{ problem.title | escape }} ↗</a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+
+      {% if labArticle.inline %}
+        {% set visual = labArticle.inline %}
+        <details class="article-experiment">
+          <summary><span class="summary-open">打开{{ visual.title | escape }}演示</span><span class="summary-close">收起演示</span></summary>
+          {% include visual.stage %}
+          <a class="expand-demo" href="{{ ('/lab/visuals/' + visual.slug + '/') | url }}">在实验室中打开 ↗</a>
+        </details>
+      {% endif %}
+
+
+      {# Some Markdown posts start by repeating the title in the header. #}
+      {% set articleContent = content | trim %}
+      {% set heading = '<h1>' + (title | escape) + '</h1>' %}
+      {% if articleContent.startsWith(heading) %}
+        {% set articleContent = articleContent.slice(heading | length) %}
+      {% endif %}
+      <div class="post-content">{{ articleContent | safe }}</div>
+    </article>
+
+    {% for id in modules | slot("post.after") %}
+      {% include "modules/" + id + "/index.njk" %}
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,138 @@
+.lab-oj-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.lab-list-heading { margin: 0 0 0.75rem; font-size: 1.45rem; }
+.lab-problem-list { border-top: 1px solid var(--color-border); }
+.lab-problem-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.86rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 1.13rem;
+  text-decoration: none;
+}
+.lab-problem-list a span { color: var(--color-text-secondary); font-size: 0.89rem; text-align: end; }
+.lab-problem-list a:is(:hover, :focus-visible) { background: var(--color-surface); color: var(--color-signal); }
+.lab-run-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-signal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.lab-run-card span:first-child { color: var(--color-signal); font: 650 0.91rem/1.4 var(--font-code); }
+.lab-run-card strong { font-size: clamp(1.5rem, 3.2vw, 2.65rem); line-height: 1.15; }
+.lab-run-card span:last-child { font-size: 0.92rem; }
+.lab-run-card:is(:hover, :focus-visible) { border-color: var(--color-signal); background: var(--color-accent-surface); color: var(--color-text); text-decoration: none; }
+
+.oj-workspace {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.81fr) minmax(0, 1.19fr);
+  align-items: start;
+  gap: clamp(1.15rem, 3.5vw, 3.5rem);
+}
+.oj-problem {
+  --color-text: #191a16;
+  --color-primary: #982e13;
+  --color-primary-dark: #691e0a;
+  --color-text-secondary: #59554b;
+  --color-surface: #faf8f0;
+  --color-accent-surface: #ebe6d9;
+  --color-border: #aeaa9c;
+  --color-border-strong: #928f82;
+  --color-signal: #fa4b1e;
+  --color-signal-ink: #191a16;
+  color-scheme: light;
+  min-width: 0;
+  padding: clamp(0.8rem, 1.8vw, 1.55rem);
+  border: 1px solid var(--color-border);
+  background: #f3f1e9;
+  color: var(--color-text);
+}
+.oj-statement { margin-top: 0; font-weight: 630; }
+.oj-problem section { margin-block: 1.1rem; }
+.oj-problem h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.oj-problem p { margin-bottom: 0; }
+.oj-problem section p { margin-top: 0; }
+.oj-sample { border: 1px solid var(--color-border-strong); background: var(--color-surface); }
+.oj-sample header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.45rem 0.65rem; }
+.oj-sample header h2 { margin: 0; }
+.oj-sample .action { min-height: 2.05rem; padding: 0.22rem 0.45rem; }
+.oj-sample dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--color-border-strong); }
+.oj-sample dl div + div { border-left: 1px solid var(--color-border-strong); }
+.oj-sample dt { padding: 0.32rem 0.65rem; background: var(--color-accent-surface); font-size: 0.88rem; font-weight: 690; }
+.oj-sample dd { min-width: 0; margin: 0; }
+.oj-sample pre, .oj-result pre { margin: 0; padding: 0.55rem 0.65rem; overflow: auto; font: 0.875rem/1.55 var(--font-code); }
+.oj-sample code { font: inherit; color: inherit; }
+
+.oj-workbench { min-width: 0; }
+.oj-workbench--standalone { max-width: 62rem; }
+.oj-editor {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-ink);
+  color: var(--color-text);
+}
+.oj-editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-accent-surface);
+  font-weight: 730;
+}
+.oj-language { display: flex; gap: 0.55rem; align-items: center; font-size: 0.9rem; }
+.oj-language select {
+  min-height: 2.3rem;
+  padding: 0.35rem 1.8rem 0.35rem 0.58rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  appearance: none;
+  background: var(--color-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c3d4d4' stroke-width='1.6'/%3E%3C/svg%3E") right 0.55rem center / 0.72rem no-repeat;
+  color: var(--color-text);
+  font: 650 0.9rem/1.3 var(--font-code);
+}
+
+.oj-editor textarea,
+.oj-console textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.8rem 0.9rem;
+  resize: vertical;
+  tab-size: 4;
+  font: 0.98rem/1.6 var(--font-code);
+}
+.oj-editor textarea { min-height: 16rem; border: 0; border-radius: 0; background: var(--color-ink); color: var(--color-text); caret-color: var(--color-signal); }
+.oj-editor textarea:focus-visible { outline-offset: -3px; outline-color: var(--color-signal); }
+.oj-console { margin-top: 1.15rem; }
+.oj-console > label { display: block; margin-bottom: 0.4rem; font-weight: 730; }
+.oj-console textarea { min-height: 4.5rem; border: 1px solid var(--color-border-strong); border-radius: 0; background: var(--color-surface); color: var(--color-text); }
+.oj-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-block: 0.65rem; }
+.oj-actions .action { min-width: 5.15rem; }
+.oj-console progress { width: 100%; height: 0.52rem; accent-color: var(--color-primary); }
+.oj-result { overflow: hidden; border: 1px solid var(--color-border-strong); background: var(--color-surface); }
+.oj-status { margin: 0; padding: 0.55rem 0.7rem; border-left: 4px solid var(--color-border); font-weight: 710; }
+.oj-status[data-error] { border-color: #e6a9a0; color: #e6a9a0; }
+.oj-status[data-success] { border-color: var(--color-series); color: var(--color-series); }
+.oj-result details,
+.oj-result-output { border-top: 1px solid var(--color-border); }
+.oj-result summary,
+.oj-result-output h3 { margin: 0; padding: 0.4rem 0.7rem; font-size: 0.9rem; font-weight: 670; }
+.oj-result summary { cursor: pointer; }
+.oj-result pre { max-height: 19rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.oj-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oj-detail-grid .oj-result-output + .oj-result-output { border-left: 1px solid var(--color-border); }

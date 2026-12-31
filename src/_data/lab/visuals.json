@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "quicksort",
+    "title": "快速排序",
+    "description": "Hoare 双指针分区",
+    "postSlug": "快速排序",
+    "inline": true,
+    "stage": "components/lab/quicksort.njk",
+    "preview": "components/lab/quicksort-preview.njk",
+    "stylesheet": "/assets/css/lab-quicksort.css",
+    "module": "/assets/js/lab/quicksort.mjs",
+    "presets": [
+      { "label": "交错", "values": [9, 3, 12, 4, 8, 15, 1, 7] },
+      { "label": "倒序", "values": [15, 12, 9, 8, 7, 4, 3, 1] },
+      { "label": "含重复值", "values": [7, 3, 7, 1, 9, 3, 1, 9] }
+    ]
+  },
+  {
+    "slug": "complexity",
+    "title": "时间复杂度",
+    "description": "对数、线性与平方增长",
+    "postSlug": "时间复杂度计算",
+    "inline": true,
+    "stage": "components/complexity-demo.njk",
+    "preview": "components/lab/complexity-preview.njk",
+    "stylesheet": "/assets/css/article-experiments.css",
+    "module": "/assets/js/article-complexity.mjs"
+  }
+]

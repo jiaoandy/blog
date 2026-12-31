@@ -3,11 +3,11 @@
     "enabled": true,
     "slot": "post.after",
     "order": 20,
-    "count": 5
+    "count": 3
   },
   "tag-cloud": {
     "enabled": true,
-    "slot": "home.after",
+    "slot": "home.sidebar",
     "order": 10,
     "maxTags": 20
   }

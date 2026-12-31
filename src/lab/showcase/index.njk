@@ -1,0 +1,17 @@
+---
+title: 前端作品
+labSection: showcase
+permalink: /lab/showcase/
+---
+<header class="lab-page-heading"><h1 class="lab-title">前端作品</h1></header>
+<ul class="lab-work-list">
+  {% for work in lab.works %}
+    {% set shot = work.shots[0] %}
+    <li>
+      <a class="lab-work-card" href="{{ ('/lab/showcase/' + work.slug + '/') | url }}">
+        <img src="{{ shot.src | url }}" width="{{ shot.width }}" height="{{ shot.height }}" alt="{{ shot.alt | escape }}">
+        <div class="lab-work-caption"><strong>{{ work.title | escape }}</strong><span>{{ work.description | escape }}</span></div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

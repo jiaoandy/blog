@@ -1,4 +1,5 @@
 ---
+eleventyExcludeFromCollections: true
 title: "Hello World"
 draft: true
 date: 2024-01-01

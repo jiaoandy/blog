@@ -1,27 +1,19 @@
 ---
-title: 关于
+title: 关于本站
 permalink: /about/
+description: STACK TRACE 是一个收录计算机学习笔记、算法图解和交互实验的个人博客。
 ---
 
-## 关于我
+这里是 STACK TRACE，一个记录计算机学习过程的个人博客。
 
-写一些关于你自己的介绍。
+从 [文章索引]({{ '/archive/' | url }}) 找笔记，或用 **Ctrl K** 搜索题目、图解和文章。学习笔记会随复习继续修订。
 
-## 关于本站
+## 实验室
 
-这个博客使用 [Eleventy (11ty)](https://www.11ty.dev/) 构建，托管在 [GitHub Pages](https://pages.github.com/) 上。
+[动态图解]({{ '/lab/visuals/' | url }}) 可以逐步观察算法，[在线编程]({{ '/lab/oj/' | url }}) 支持 C 和 C++。编译和测试都在浏览器里完成。代码草稿保存在当前浏览器，可以随时清除。
 
-### 技术栈
+[梯度下降]({{ '/lab/gradient/' | url }}) 演示学习率怎样影响下降路径。
 
-- **静态站点生成器** — Eleventy (11ty)
-- **模板引擎** — Nunjucks
-- **样式** — 纯 CSS，CSS 自定义属性
-- **部署** — GitHub Actions → GitHub Pages
-- **内容格式** — Markdown + YAML Frontmatter
+## 站点
 
-### 设计原则
-
-1. **配置驱动** — 所有站点设置集中在 JSON 数据文件中，零硬编码
-2. **组件复用** — 文章卡片、标签徽章、分页等组件全局复用
-3. **模块化扩展** — 自定义模块系统，添加新功能无需修改核心模板
-4. **简洁高效** — 零客户端框架，纯静态 HTML，快速加载
+本站使用 Eleventy 和 Markdown 构建。你可以翻看 [首页设计存档]({{ '/lab/showcase/' | url }})，也可以通过 [RSS]({{ '/feed.xml' | url }}) 订阅文章。

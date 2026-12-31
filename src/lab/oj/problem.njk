@@ -1,0 +1,68 @@
+---
+labSection: oj
+labModule: /assets/js/lab/oj.mjs
+pagination:
+  data: study.problems
+  size: 1
+  alias: problem
+permalink: "/lab/oj/{{ problem.slug }}/"
+eleventyComputed:
+  title: "{{ problem.title }}"
+---
+{% if problem.num %}
+  {% set q = problem %}
+  {% set article = ('/posts/' + q.postSlug + '/') | url %}
+  <nav class="ds-crumb" aria-label="同组练习">
+    <a href="{{ '/lab/oj/' | url }}#{{ q.topic }}">← 第 {{ q.day }} 天 · {{ q.group }}</a>
+    <div>{% if q.prev %}<a href="{{ ('/lab/oj/' + q.prev + '/') | url }}">上一题</a>{% endif %}
+    {% if q.next %}<a href="{{ ('/lab/oj/' + q.next + '/') | url }}">下一题 →</a>{% endif %}</div>
+  </nav>
+  <header class="ds-oj-title">
+    <h1 class="lab-title"><span>{{ q.num }}</span>{{ q.title | escape }}</h1>
+    <a href="{{ article }}#q{{ q.num }}">查看题解 ↗</a>
+    <a href="{{ page.url | url }}?example={{ q.slug }}" data-show-answer>载入示例</a>
+    {% include "components/study-marks.njk" %}
+  </header>
+{% else %}
+<header class="lab-page-heading lab-page-heading--compact">
+  <h1 class="lab-title">{{ problem.title | escape }}</h1>
+</header>
+{% endif %}
+<div class="oj-workspace" data-oj-root data-oj-clang="{{ ojClangUrl | url }}">
+  <section class="oj-problem" aria-label="题面">
+    <p class="oj-statement">{{ problem.description | escape }}</p>
+    <section>
+      <h2>输入格式</h2>
+      <p>{{ problem.input | escape }}</p>
+    </section>
+    <section>
+      <h2>输出格式</h2>
+      <p>{{ problem.output | escape }}</p>
+    </section>
+    <section>
+      <h2>数据范围</h2>
+      <p>{{ problem.constraints | escape }}</p>
+    </section>
+    {% for sample in problem.samples %}
+      <section class="oj-sample">
+        <header>
+          <h2>样例 {{ loop.index }}</h2>
+          <button type="button" class="action" data-oj-sample="{{ loop.index0 }}" hidden>填入样例 {{ loop.index }}</button>
+        </header>
+        <dl>
+          <div><dt>输入</dt><dd><pre><code>{{ sample.input | escape }}</code></pre></dd></div>
+          <div><dt>输出</dt><dd><pre><code>{{ sample.output | escape }}</code></pre></dd></div>
+        </dl>
+      </section>
+    {% endfor %}
+    <nav class="lab-related" aria-label="相关内容">
+      {% if problem.num %}<a href="{{ article }}#q{{ q.num }}">阅读《{{ q.group }}》第 {{ q.num }} 题</a>
+      {% else %}<a href="{{ ('/posts/' + problem.postSlug + '/') | url }}">阅读《{{ problem.postSlug | escape }}》</a>{% endif %}
+      {% if problem.visualSlug %}<a href="{{ ('/lab/visuals/' + problem.visualSlug + '/') | url }}">查看动态图解</a>{% endif %}
+    </nav>
+  </section>
+  <div class="oj-workbench">
+    <div data-oj-cases data-judge="{{ problem.judge or 'exact' }}" data-study-id="{{ problem.slug if problem.num else '' }}" data-samples="{{ problem.samples | dump | escape }}" data-tests="{{ problem.tests | dump | escape }}" hidden></div>
+    {% include "components/lab/oj-editor.njk" %}
+  </div>
+</div>

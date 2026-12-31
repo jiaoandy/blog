@@ -1,0 +1,29 @@
+<dialog class="command-panel" id="command-panel" aria-labelledby="command-title"
+        data-search-url="{{ '/search-index.json' | url }}" data-archive-url="{{ '/archive/' | url }}">
+  <div class="command-header">
+    <h2 id="command-title"><span aria-hidden="true">&gt;_</span> 站内搜索</h2>
+    <form method="dialog"><button type="submit">关闭</button></form>
+  </div>
+  <div class="command-input">
+    <div class="command-input-heading">
+      <label for="command-search">搜索文章、题目和实验</label>
+      <div class="command-scopes" role="group" aria-label="搜索范围">
+        <button type="button" data-command-scope="分类:">查分类</button>
+        <button type="button" data-command-scope="标签:">查标签</button>
+      </div>
+    </div>
+    <input id="command-search" data-command-query type="text" role="combobox" aria-autocomplete="list"
+           aria-controls="command-options" aria-expanded="false" autocomplete="off" spellcheck="false"
+           placeholder="试试「中位数」「图解」或「学习率」" autofocus>
+  </div>
+  <p class="command-status" data-command-status role="status">站内导航</p>
+  <div class="command-results" id="command-options" role="listbox" aria-label="搜索结果" data-command-results>
+    {% for item in navigation.main %}
+      <a href="{{ item.url | url }}" role="option" data-command-link>{{ item.label }}<span>{{ item.url }}</span></a>
+    {% endfor %}
+    {% if collections.posts | length %}
+      <a href="{{ '/' | url }}#articles" role="option" data-command-link>首页文章时间轴<span>快速跳转</span></a>
+    {% endif %}
+  </div>
+  <div class="command-keys" aria-hidden="true"><span><kbd>↑ ↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+</dialog>

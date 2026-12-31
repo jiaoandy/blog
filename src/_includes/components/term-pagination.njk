@@ -13,17 +13,17 @@
 
   <nav class="pagination" aria-label="分页导航">
     {% if pageNumber > 0 %}
-      <a class="page-link page-prev" href="{{ prevHref | url }}" rel="prev">← 上一页</a>
+      <a class="page-link page-prev" href="{{ prevHref | url }}" rel="prev">上一页</a>
     {% else %}
-      <span class="page-link page-prev page-link--disabled" aria-disabled="true">← 上一页</span>
+      <span class="page-link page-prev page-link--disabled" aria-disabled="true">上一页</span>
     {% endif %}
 
     <span class="page-info">第 {{ pageNumber + 1 }} / {{ totalPages }} 页</span>
 
     {% if pageNumber + 1 < totalPages %}
-      <a class="page-link page-next" href="{{ nextHref | url }}" rel="next">下一页 →</a>
+      <a class="page-link page-next" href="{{ nextHref | url }}" rel="next">下一页</a>
     {% else %}
-      <span class="page-link page-next page-link--disabled" aria-disabled="true">下一页 →</span>
+      <span class="page-link page-next page-link--disabled" aria-disabled="true">下一页</span>
     {% endif %}
   </nav>
 {% endif %}

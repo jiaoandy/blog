@@ -1,0 +1,33 @@
+<section class="experiment" data-complexity aria-label="时间复杂度比较">
+  <header class="experiment-heading">
+    {% if pageType != "lab" %}<h2 id="complexity-heading">时间复杂度比较</h2>{% endif %}
+    <p>拖动输入规模，看三条参考曲线如何增长。纵轴使用对数刻度。</p>
+  </header>
+  <div class="complexity-stage" data-complexity-stage hidden>
+    <div class="complexity-controls">
+      <label for="complexity-size">输入规模 <var>n</var></label>
+      <input id="complexity-size" data-complexity-size type="range" min="2" max="64" value="16" step="1">
+      <output for="complexity-size" data-complexity-output>16</output>
+    </div>
+    <svg class="complexity-plot" viewBox="0 0 620 245" role="img" aria-label="从 2 到 64 的输入规模下比较对数、线性和平方增长">
+      <path class="plot-grid" d="M59 202H592 M59 153.3H592 M59 104.6H592 M59 55.8H592"/>
+      <path class="plot-axis" d="M59 24V202H592"/>
+      <g class="plot-ticks" text-anchor="end">
+        <text x="51" y="206">1</text><text x="51" y="157">10</text><text x="51" y="109">100</text><text x="51" y="60">1000</text>
+      </g>
+      <g class="plot-ticks" text-anchor="middle">
+        <text x="59" y="226">2</text><text x="179" y="226">16</text><text x="317" y="226">32</text><text x="592" y="226">64</text>
+      </g>
+      <path class="plot-guide" data-plot-guide />
+      <g class="plot-log"><path data-curve="log"/><circle data-endpoint="log" r="5"/></g>
+      <g class="plot-linear"><path data-curve="linear"/><circle data-endpoint="linear" r="5"/></g>
+      <g class="plot-square"><path data-curve="square"/><circle data-endpoint="square" r="5"/></g>
+    </svg>
+    <dl class="complexity-values">
+      <div class="plot-log"><dt>log₂ n</dt><dd data-value="log">4</dd></div>
+      <div class="plot-linear"><dt>n</dt><dd data-value="linear">16</dd></div>
+      <div class="plot-square"><dt>n²</dt><dd data-value="square">256</dd></div>
+    </dl>
+  </div>
+  <noscript><p>以 n = 16 为例，log₂ n = 4，n = 16，n² = 256。</p></noscript>
+</section>

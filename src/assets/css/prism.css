@@ -1,61 +1,17 @@
-/* ===================================================================
-   Prism syntax highlighting theme — "One" family
-
-   Light palette: One Light (Atom)
-   Dark palette:  One Dark (Atom)
-
-   Switching is driven by the theme toggle via `html[data-theme]` and
-   falls back to `prefers-color-scheme` when the user hasn't chosen.
-   =================================================================== */
-
-/* ---- light (default) ---- */
+/* Prism syntax highlighting for the site palette. */
 :root {
-  --prism-bg: #fafafa;
-  --prism-fg: #383a42;
-  --prism-comment: #a0a1a7;
-  --prism-keyword: #a626a4;
-  --prism-function: #4078f2;
-  --prism-string: #50a14f;
-  --prism-number: #986801;
-  --prism-operator: #0184bc;
-  --prism-punctuation: #383a42;
-  --prism-class: #c18401;
-  --prism-builtin: #c18401;
-  --prism-regex: #50a14f;
-}
-
-/* ---- dark ---- */
-html[data-theme="dark"] {
-  --prism-bg: #282c34;
-  --prism-fg: #abb2bf;
-  --prism-comment: #5c6370;
-  --prism-keyword: #c678dd;
-  --prism-function: #61afef;
-  --prism-string: #98c379;
-  --prism-number: #d19a66;
-  --prism-operator: #56b6c2;
-  --prism-punctuation: #abb2bf;
-  --prism-class: #e5c07b;
-  --prism-builtin: #e5c07b;
-  --prism-regex: #d19a66;
-}
-
-/* fallback: no manual choice → follow system */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --prism-bg: #282c34;
-    --prism-fg: #abb2bf;
-    --prism-comment: #5c6370;
-    --prism-keyword: #c678dd;
-    --prism-function: #61afef;
-    --prism-string: #98c379;
-    --prism-number: #d19a66;
-    --prism-operator: #56b6c2;
-    --prism-punctuation: #abb2bf;
-    --prism-class: #e5c07b;
-    --prism-builtin: #e5c07b;
-    --prism-regex: #d19a66;
-  }
+  --prism-bg: var(--color-code-background);
+  --prism-fg: #403b32;
+  --prism-comment: #635c51;
+  --prism-keyword: #852457;
+  --prism-function: #234d79;
+  --prism-string: #36551f;
+  --prism-number: #77410f;
+  --prism-operator: #195b66;
+  --prism-punctuation: #403b32;
+  --prism-class: #754721;
+  --prism-builtin: #754721;
+  --prism-regex: #36551f;
 }
 
 /* ---- apply ---- */

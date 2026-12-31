@@ -1,0 +1,42 @@
+---
+labSection: showcase
+labModule: /assets/js/lab/showcase.mjs
+pagination:
+  data: lab.works
+  size: 1
+  alias: work
+permalink: "/lab/showcase/{{ work.slug }}/"
+eleventyComputed:
+  title: "{{ work.title }}"
+---
+<header class="lab-page-heading lab-showcase-heading">
+  <div><h1 class="lab-title">{{ work.title | escape }}</h1><p>{{ work.description | escape }}</p></div>
+  <a class="action action--solid" href="{{ work.liveUrl | url }}">体验初版首页 ↗</a>
+</header>
+<div class="lab-shot-grid">
+  {% for shot in work.shots %}
+    <figure>
+      <a href="{{ shot.src | url }}">
+        <img src="{{ shot.src | url }}" width="{{ shot.width }}" height="{{ shot.height }}" alt="{{ shot.alt | escape }}"{% if not loop.first %} loading="lazy"{% endif %}>
+      </a>
+      <figcaption>{{ shot.caption | escape }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>
+{% if work.prompts | length %}
+  <section class="lab-prompts" aria-labelledby="lab-prompt-heading">
+    <h2 id="lab-prompt-heading">设计提示词原文</h2>
+    {% for prompt in work.prompts %}
+      <details>
+        <summary>{{ prompt.label | escape }}</summary>
+        <div class="lab-prompt-body">
+          <div class="lab-prompt-tools">
+            <button type="button" class="action" data-copy-prompt hidden>复制原文</button>
+            <span data-copy-status role="status"></span>
+          </div>
+          <pre data-prompt-text>{{ prompt.file | labPrompt | escape }}</pre>
+        </div>
+      </details>
+    {% endfor %}
+  </section>
+{% endif %}

@@ -1,22 +1,30 @@
-<article class="article-card">
-  <h2 class="card-title">
-    <a href="{{ post.url | url }}">{{ post.data.title }}</a>
-  </h2>
-
-  {% if theme.showDateOnCards and post.date %}
-    <time class="card-date" datetime="{{ post.date | isoDate }}">
-      {{ post.date | formatDate(site.dateFormat) }}
-    </time>
+<article class="article-card{% if featured %} article-card--featured{% endif %}"
+  {% if filterable %}data-archive-entry data-category="{{ post.data.category | escape }}"
+  data-tags="{{ post.data.tags | default([]) | dump | escape }}"{% endif %}>
+  {% set showCardDate = theme.showDateOnCards and not hideCardDate and post.date %}
+  {% if ordinal or showCardDate or (theme.showCategoryOnCards and post.data.category) %}
+    <div class="card-meta">
+      {% if ordinal %}
+        <span class="card-ordinal" aria-label="第 {{ ordinal }} 篇">{% if ordinal < 10 %}0{% endif %}{{ ordinal }}</span>
+      {% endif %}
+      {% if theme.showCategoryOnCards and post.data.category %}
+        <a class="card-category" href="{{ ('/categories/' + (post.data.category | slug) + '/') | url }}">{{ post.data.category }}</a>
+      {% endif %}
+      {% if showCardDate %}
+        <time class="card-date" datetime="{{ post.date | isoDate }}">{{ post.date | isoDate | truncate(10, true, "") | replace("-", ".") }}</time>
+      {% endif %}
+    </div>
   {% endif %}
-
-  {% if post.data.description %}
+  {% set heading = cardHeading | default('h2') %}
+  <{{ heading }} class="card-title">
+    <a href="{{ post.url | url }}">
+      <span>{{ post.data.title }}</span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a>
+  </{{ heading }}>
+  {% if post.data.description and post.data.description != post.data.title %}
     <p class="card-description">{{ post.data.description }}</p>
   {% endif %}
-
-  {% if theme.showCategoryOnCards and post.data.category %}
-    <a class="card-category" href="{{ ('/categories/' + (post.data.category | slug) + '/') | url }}">{{ post.data.category }}</a>
-  {% endif %}
-
   {% if theme.showTagsOnCards and post.data.tags and post.data.tags | length %}
     <div class="card-tags">
       {% for tag in post.data.tags %}

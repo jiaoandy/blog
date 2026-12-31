@@ -8,6 +8,8 @@
     "dev": "npx @11ty/eleventy --serve",
     "clean": "rm -rf _site",
     "new": "node scripts/new-post.js",
+    "test:study": "node scripts/check-study.mjs",
+    "test:examples": "node scripts/check-examples.mjs",
     "tags:report": "node scripts/tags-report.js",
     "push": "git add . && git commit -m \"update\" && git push"
   },
@@ -20,6 +22,8 @@
   },
   "dependencies": {
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@yowasp/clang": "22.0.0-git20695-13",
     "katex": "^0.18.1",
     "markdown-it-katex": "^2.0.3"
   }

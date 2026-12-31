@@ -5,10 +5,15 @@
 #}
 {% set mod = modules[id | default("recent-posts")] %}
 
+{% set others = [] %}
+{% for post in collections.posts %}
+  {% if post.url != page.url and others.length < mod.count %}{% set added = others.push(post) %}{% endif %}
+{% endfor %}
+{% if others.length %}
 <aside class="module module--recent-posts">
-  <h3 class="module-title">最新文章</h3>
+  <h2 class="module-title">继续阅读</h2>
   <ul class="recent-posts-list">
-    {% for post in collections.posts | first(mod.count) %}
+    {% for post in others %}
       <li class="recent-posts-item">
         <a href="{{ post.url | url }}">{{ post.data.title }}</a>
         {% if theme.showDateOnCards and post.date %}
@@ -18,3 +23,4 @@
     {% endfor %}
   </ul>
 </aside>
+{% endif %}

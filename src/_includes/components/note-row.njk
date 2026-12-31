@@ -1,0 +1,21 @@
+{% from "components/edition-icons.njk" import icon %}
+<article class="note-row"{% if filterable %} data-archive-entry data-category="{{ post.data.category | escape }}" data-tags="{{ post.data.tags | default([]) | dump | escape }}"{% endif %}>
+  <time datetime="{{ post.date | isoDate }}">{{ post.date | isoDate | truncate(10, true, "") | replace("-", ".") }}</time>
+  <div class="note-title">
+    <{{ heading }}><a href="{{ post.url | url }}">{{ post.data.title | escape }}</a></{{ heading }}>
+    {% if post.data.description and post.data.description != post.data.title %}<p>{{ post.data.description | escape }}</p>{% endif %}
+  </div>
+  <div class="note-tools">
+    {% for item in lab.visuals %}
+      {% if item.postSlug == post.fileSlug %}<a href="{{ ('/lab/visuals/' + item.slug + '/') | url }}" aria-label="{{ item.title | escape }}图解">{{ icon("play", 14) }}图解</a>{% endif %}
+    {% endfor %}
+    {% set exercises = [] %}
+    {% for problem in study.problems %}
+      {% if problem.postSlug == post.fileSlug %}{% set added = exercises.push(problem) %}{% endif %}
+    {% endfor %}
+    {% if exercises.length %}
+      <a href="{% if post.data.studyTopic %}{{ '/lab/oj/' | url }}#{{ post.data.studyTopic }}{% elif exercises.length == 1 %}{{ ('/lab/oj/' + exercises[0].slug + '/') | url }}{% else %}{{ post.url | url }}#practice{% endif %}" aria-label="{{ post.data.title | escape }}练习，{{ exercises.length }} 题">{{ icon("code", 17) }}练习{% if exercises.length > 1 %} ×{{ exercises.length }}{% endif %}</a>
+    {% endif %}
+  </div>
+  <span class="note-go">{{ icon("enter", 24) }}</span>
+</article>

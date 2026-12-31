@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "stack-trace",
+    "title": "STACK TRACE · 01",
+    "description": "初版首页 · 芯片拆解",
+    "liveUrl": "/showcase/edition-01/",
+    "shots": [
+      {
+        "src": "/assets/images/lab/stack-trace-assembly.jpg",
+        "alt": "奶油白首页上的 STACK / TRACE 大字、装配态芯片和右侧章节旋钮",
+        "caption": "装配",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/images/lab/stack-trace-exploded.jpg",
+        "alt": "芯片分成数层，橙红引线指向不同的结构",
+        "caption": "分层拆解",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/assets/images/lab/stack-trace-transfer.jpg",
+        "alt": "浅色芯片工程剖面与橙红线路，线路向文章索引延伸",
+        "caption": "工程剖面接入索引",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "prompts": [
+      { "label": "现有技术博客首页视觉与交互升级", "file": "home-visual-upgrade.txt" },
+      { "label": "技术博客首页深度视觉升级与工业仪表式滚动导航系统", "file": "home-scroll-system.txt" }
+    ]
+  }
+]

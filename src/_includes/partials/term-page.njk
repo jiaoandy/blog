@@ -8,15 +8,18 @@
   Expects: termLabel, termName, termPosts, basePath, pageNumber, totalPages,
            totalPosts, indexHref, indexLabel.
 #}
-<h1 class="term-page-title">{{ termLabel }}：{{ termName }}</h1>
-<p class="term-page-count">共 {{ totalPosts }} 篇</p>
+<header class="page-header">
+  <h1 class="page-title">{{ termName }}</h1>
+  <p>{{ termLabel }} · 共 {{ totalPosts }} 篇</p>
+</header>
 
-<div class="post-list">
+<div class="note-rows">
   {% for post in termPosts %}
-    {% include "components/article-card.njk" %}
+    {% set heading = "h2" %}
+    {% include "components/note-row.njk" %}
   {% endfor %}
 </div>
 
 {% include "components/term-pagination.njk" %}
 
-<p class="back-link"><a href="{{ indexHref | url }}">← {{ indexLabel }}</a></p>
+<p class="back-link"><a href="{{ indexHref | url }}">{{ indexLabel }}</a></p>

@@ -1,0 +1,53 @@
+{% macro station(id, number, code, name, position) %}
+  <li class="rail-station" style="--station-position: {{ position }}">
+    <a href="#{{ id }}" data-home-station data-station-number="{{ number }}" data-station-code="{{ code }}"
+       data-station-name="{{ name }}" aria-label="{{ number }} {{ code }} {{ name }}">
+      <span class="rail-station-number" aria-hidden="true">{{ number }}</span>
+      <span aria-hidden="true">{{ code }}</span>
+    </a>
+  </li>
+{% endmacro %}
+
+<nav class="home-rail" data-home-rail aria-label="首页章节">
+  <div class="rail-readout" aria-hidden="true">
+    <div class="rail-readout-head"><span>章节</span><span data-rail-percent>0%</span></div>
+    <div class="rail-readout-section">
+      <strong data-rail-code>HERO</strong>
+      <span data-rail-name>首屏</span>
+    </div>
+  </div>
+  <div class="rail-runway">
+    <div class="rail-track" aria-hidden="true">
+      <svg class="rail-graduations" width="14" height="100%">
+        <defs>
+          <pattern id="rail-graduation" width="14" height="13" patternUnits="userSpaceOnUse">
+            <path d="M6 0.5h8M10 7h4" fill="none" stroke="currentColor"/>
+          </pattern>
+        </defs>
+        <rect width="14" height="100%" fill="url(#rail-graduation)"/>
+      </svg>
+      <span class="rail-progress"></span>
+    </div>
+    <ol class="rail-stations" role="list">
+      {{ station('main-content', '01', 'HERO', '首屏', 0) }}
+      {{ station('articles', '02', 'INDEX', '文章索引', 0.333333 if hasTopics else 0.5) }}
+      {% if hasTopics %}{{ station('article-filters', '03', 'FILTER', '分类与标签', 0.666667) }}{% endif %}
+      {{ station('site-footer', '04' if hasTopics else '03', 'FOOTER', '页脚', 1) }}
+    </ol>
+    <div class="rail-encoder-travel" aria-hidden="true">
+      <div class="rail-encoder">
+        <svg viewBox="0 0 72 72">
+          <circle class="encoder-depth" cx="36" cy="37" r="34"/>
+          <circle class="encoder-rim" cx="36" cy="35" r="34"/>
+          <g class="encoder-scale">
+            <circle class="encoder-ticks" cx="36" cy="35" r="28.5" pathLength="16"/>
+            <path class="encoder-pointer" d="M36 3v8"/>
+          </g>
+          <circle class="encoder-face" cx="36" cy="35" r="23.5"/>
+          <path class="encoder-direction" d="M33 48l3 3 3-3"/>
+        </svg>
+        <span data-rail-number>01</span>
+      </div>
+    </div>
+  </div>
+</nav>

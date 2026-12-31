@@ -5,10 +5,10 @@ date: 2026-07-16
 category: 技术
 type: 教程
 tags: ["11ty", "建站", "markdown"]
-description: "本站的完整使用文档——从写文章、改配置到自定义模块和部署，一篇文章讲清楚。"
+description: "用 Eleventy 写文章、配置导航、添加实验和部署站点。"
 ---
 
-本博客基于静态站点生成器 [Eleventy (11ty)](https://www.11ty.dev/) 构建，托管在 GitHub Pages。零后端、零数据库，所有内容都是 Markdown 文件，所有配置都是 JSON。这份文档覆盖你所需的一切操作。
+本站使用 [Eleventy](https://www.11ty.dev/) 构建。文章用 Markdown 编写，页面布局使用 Nunjucks。首页展示最新三篇文章，其余内容可以在 [文章索引]({{ '/archive/' | url }}) 中查找。
 
 ---
 
@@ -18,7 +18,7 @@ description: "本站的完整使用文档——从写文章、改配置到自定
 # 安装依赖（首次）
 npm install
 
-# 启动本地预览（保存即刷新，默认 http://localhost:8080）
+# 启动本地预览（保存即刷新，默认 http://localhost:8080/blog/）
 npm run dev
 
 # 构建生产版本（输出到 _site/ 目录）
@@ -29,15 +29,15 @@ npm run build
 
 ## 2. 写文章
 
-懒人教程：使用 npm run new指令运行创建脚本，根据提示新建文章 
+运行 `npm run new`，按提示创建文章。
 
-在 `src/posts/` 目录下创建一个 `.md` 文件即可。**不需要任何注册步骤**——文件放进去就自动发布。
+也可以直接在 `src/posts/` 下新建 Markdown 文件。保留 `draft: true` 可在构建时排除草稿。
 
 **文件名建议：** `YYYY-MM-DD-slug.md`，比如 `2026-07-16-hello-world.md`。
 
 **最小示例：**
 
-```markdown
+````markdown
 ---
 title: "我的新文章"
 draft: false
@@ -63,7 +63,7 @@ description: "一句话概括文章内容"
 // 代码块
 console.log("hello");
 ```
-```
+````
 
 **Frontmatter 字段说明：**
 
@@ -80,91 +80,32 @@ console.log("hello");
 
 ## 3. 配置系统
 
-所有站点设置都在 `src/_data/` 目录的 JSON 文件中。**修改 JSON 即生效，不需要改模板。**
+站点的主要配置位于 `src/_data/`。
 
-### 3.1 站点身份 — `site.json`
+### 3.1 站点身份
 
-```json
-{
-  "title": "My Blog",             // 站点名称
-  "description": "...",           // 站点描述
-  "url": "https://xxx.github.io", // 完整域名
-  "author": { "name": "..." },    // 作者
-  "postsPerPage": 5,             // 首页每页文章数
-  "dateFormat": {
-    "locale": "zh-CN",           // 日期语言
-    "options": {                 // 格式选项
-      "year": "numeric",
-      "month": "long",
-      "day": "numeric"
-    }
-  }
-}
-```
+`site.json` 管理站名、简介、站点地址和署名。项目部署在子目录时，正式地址需要带上子目录。本站的 `baseUrl` 为 `/blog/`，供站内链接使用。`postsPerPage` 控制分类页与标签页的分页大小。
 
-### 3.2 导航菜单 — `navigation.json`
+### 3.2 导航和检索
 
-```json
-{
-  "main": [
-    { "label": "首页", "url": "/" },
-    { "label": "标签", "url": "/tags/" },
-    { "label": "关于", "url": "/about/" }
-  ]
-}
-```
+`navigation.json` 定义顶部菜单。按 Ctrl K 可以检索正文、标题、题目和实验。文章索引还可以同时按分类和标签筛选。
 
-增删导航项只需编辑这个数组，模板自动渲染。
+### 3.3 主题和社交链接
 
-### 3.3 主题 — `theme.json`
+`theme.json` 定义基础颜色、字体和宽度。实验室使用深色背景，样式在 `edition.css` 和 `lab.css` 中。若暂时不公开个人信息，保留 `social.json` 的空值即可。
 
-```json
-{
-  "colors": {
-    "primary": "#2563eb",         // 主色调（链接、标签、hover）
-    "background": "#ffffff",       // 背景色
-    "text": "#1e293b"             // 正文色
-  },
-  "colorsDark": {                 // 暗色模式配色，键名与 colors 一致
-    "primary": "#60a5fa",
-    "background": "#0f172a",
-    "text": "#e2e8f0"
-  },
-  "fonts": {
-    "body": "...",                // 正文字体
-    "code": "..."                 // 代码字体
-  },
-  "darkMode": true,               // 是否跟随系统暗色偏好
-  "maxWidth": "720px",            // 内容区宽度
-  "showDateOnCards": true,        // 首页卡片是否显示日期
-  "showCategoryOnCards": true,    // 首页卡片是否显示分类
-  "showTagsOnCards": true         // 首页卡片是否显示标签
-}
-```
+### 3.4 文章与实验
 
-这个文件是**颜色和字体的唯一来源**。构建时它会被转成 CSS 变量注入到每个页面：`colors.primary` → `--color-primary`，`colors.textSecondary` → `--color-text-secondary`，`fonts.body` → `--font-body`。
+题库和图解分别存放在 `src/_data/lab/problems.json` 与 `visuals.json`。将 `postSlug` 设为文章文件名中去掉日期前缀和扩展名的部分，即可建立关联。只有提供了演示组件和脚本的条目才适合启用 `inline`。
 
-`style.css` 里只用 `var(--token)`，不写任何颜色字面量。想加新色值就在 `colors` 里加一个键，CSS 里直接用对应变量，不需要改注入逻辑。
-
-`darkMode` 为 `true` 时，`colorsDark` 会包在 `@media (prefers-color-scheme: dark)` 里，跟随系统设置自动切换。
-
-### 3.4 社交链接 — `social.json`
-
-```json
-{
-  "github": "https://github.com/username",
-  "email": "you@example.com"
-}
-```
-
-值为空字符串则页脚不显示对应链接。
+文章示例放在 `src/_includes/solutions/` 中，由 `src/_data/solutions.js` 对应到题目。在 Node.js 24 下先运行 `npm run build`，再运行 `npm run test:examples`，检查程序在站内编译器中的输出。
 
 ### 3.5 配置级联机制
 
 11ty 的核心设计是**数据级联**：全局 `_data/` → 目录级 `posts.json` → 文件级 frontmatter。例如 `posts.json` 设置：
 
 ```json
-{ "layout": "layouts/post", "permalink": "/posts/{{ page.fileSlug }}/" }
+{ "layout": "layouts/post", "permalink": "/posts/{% raw %}{{ page.fileSlug }}{% endraw %}/" }
 ```
 
 这样 `posts/` 下所有文章自动获得相同的布局和 URL 结构，单篇文章无需重复声明。
@@ -215,7 +156,7 @@ tags: ["javascript"]    # 多个，自由，横向发现
 npm run tags:report
 ```
 
-它会输出分类和标签的频次分布，并对四类问题给出提醒：
+它会输出分类和标签的频次分布，并对五类问题给出提醒：
 
 - **缺少分类** — 还是 `未分类` 的文章
 - **低信息量标签** — 覆盖 ≥60% 文章的标签，点进去接近全站列表，该升为分类或拆细
@@ -300,17 +241,17 @@ src/_includes/modules/<模块 id>/
 模块通过循环变量 `id` 读自己的配置，这样模块不依赖自己的注册名：
 
 ```njk
-{% set mod = modules[id | default("my-module")] %}
+{% raw %}{% set mod = modules[id | default("my-module")] %}
 
 <aside class="module module--my-module">
   {{ mod.option1 }}
-</aside>
+</aside>{% endraw %}
 ```
 
 ### 6.5 内置参考模块
 
 - **`recent-posts`** — 挂在 `post.after`，文章底部展示最新 N 篇，配置项 `count`
-- **`tag-cloud`** — 挂在 `home.after`，首页展示标签云，配置项 `maxTags`
+- **`tag-cloud`** — 挂在 `home.sidebar`，初版首页展示标签云，配置项 `maxTags`
 
 两个都可以把 `enabled` 设为 `false` 关掉，不需要删文件或改布局。想换位置就改 `slot`，比如把 `tag-cloud` 改成 `post.after`，它就跑到文章页去了。
 
@@ -325,7 +266,8 @@ src/_includes/modules/<模块 id>/
 | `_includes/layouts/page.njk` | 静态页布局 |
 | `_includes/partials/term-page.njk` | 标签页 / 分类页公共体 |
 | `_includes/components/term-pagination.njk` | 标签页 / 分类页分页 |
-| `_includes/components/article-card.njk` | 文章卡片（首页、标签页复用） |
+| `_includes/components/article-card.njk` | 初版首页卡片 |
+| `_includes/components/note-row.njk` | 首页、归档和分类标签页的文章行 |
 | `_includes/components/tag-badge.njk` | 标签徽章 |
 | `_includes/components/tag-list.njk` | 标签列表 |
 | `_includes/components/pagination.njk` | 分页导航 |
@@ -404,7 +346,7 @@ git push -u origin main
 1. checkout 代码
 2. `npm ci` 安装依赖
 3. `npm run build` 构建站点
-4. 部署到 `https://<用户名>.github.io`
+4. 项目站点发布到 `https://<用户名>.github.io/<仓库名>/`
 
 整个流程在 `.github/workflows/deploy.yml` 中定义，无需额外配置。
 
@@ -465,8 +407,6 @@ blog/
 | 改站点名 | 编辑 `src/_data/site.json` 的 `title` |
 | 换主题色 | 编辑 `src/_data/theme.json` 的 `colors` |
 | 卡片显示分类 | `theme.json` 的 `showCategoryOnCards` |
-| 调暗色配色 | 编辑 `src/_data/theme.json` 的 `colorsDark` |
-| 关掉暗色模式 | `theme.json` 的 `darkMode` 设为 `false` |
 | 加导航链接 | 编辑 `src/_data/navigation.json` |
 | 开/关模块 | 编辑 `src/_data/modules.json` 的 `enabled` |
 | 挪动模块位置 | 改 `modules.json` 的 `slot` |

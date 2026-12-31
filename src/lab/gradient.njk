@@ -1,0 +1,55 @@
+---
+title: 梯度下降
+permalink: /lab/gradient/
+labSection: gradient
+labModule: /assets/js/lab/gradient.mjs
+description: 在三种损失曲面上改变学习率，观察梯度下降的步长、路径和损失。
+---
+<div class="gd-intro">
+  <h1 class="lab-title">梯度下降</h1>
+  <span>GRADIENT DESCENT</span>
+</div>
+<section data-descent class="gd-layout" aria-label="梯度下降实验">
+  <div class="gd-visual">
+    <div class="gd-figure-head"><span>LOSS LANDSCAPE</span><span data-coordinates></span></div>
+    <div data-mesh></div>
+    <div class="gd-key"><span>下降路径</span><span>当前位置</span></div>
+  </div>
+  <div class="gd-control">
+    <div class="gd-input">
+      <label for="landscape">损失曲面</label>
+      <select id="landscape" data-landscape><option>多峰曲面</option><option>鞍形曲面</option><option>狭长谷地</option></select>
+    </div>
+    <div class="gd-numbers">
+      <div>步数 <strong data-step>0</strong></div>
+      <div>损失 L <strong data-loss>—</strong></div>
+    </div>
+    <figure class="loss-trend">
+      <figcaption>损失变化 <span data-change></span></figcaption>
+      <svg role="img" aria-label="每一步的损失值" viewBox="0 0 360 48" preserveAspectRatio="none">
+        <path d="M4 5H356 M4 24H356 M4 43H356" stroke="#53534a" stroke-width="1" stroke-dasharray="3 4"/>
+        <polyline data-history fill="none" stroke="#ff794f" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        <circle data-cursor r="3.6" fill="#fff5de"/>
+      </svg>
+    </figure>
+    <div class="gd-input">
+      <label for="rate">学习率 η</label>
+      <output for="rate" data-value></output>
+      <input type="range" id="rate" min="0.002" max="0.500" step="0.001" value="0.042" data-rate>
+    </div>
+    <div class="gd-buttons">
+      <button type="button" class="action action--solid" data-play>开始</button>
+      <button type="button" class="action" data-next>单步</button>
+      <button type="button" class="action" data-reset>重置</button>
+    </div>
+    <p role="status" data-state>调整学习率后，点击开始或单步。</p>
+    <p data-hint></p>
+  </div>
+  <noscript>请启用 JavaScript 运行实验。</noscript>
+</section>
+<details class="gd-method">
+  <summary>每一步是怎么算的？</summary>
+  <p>横轴 <var>w₁</var>、<var>w₂</var> 代表两个参数，高度是损失 <var>L</var>。沿着当前位置下降最快的方向走，学习率决定走多远。步子过大可能直接跨过谷底。</p>
+  <p><code>w ← w − η ∇L(w)</code></p>
+  <p>折线图按步数从左到右排列，纵向范围从零到目前的最大损失。这里用中心差分近似两个偏导数，差分间隔为 0.00001。绘图区为 [−1, 1]²。每次最多走 120 步，单步移动距离小于 0.0005 时停止。切换曲面会恢复该曲面的默认学习率。</p>
+</details>
